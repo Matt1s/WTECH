@@ -18,14 +18,12 @@
     </head>
     <body>
         <header>
-            <div class="row">
-                <div class="col-2">
-                    <img src="./images/logo.png" alt="HPR logo" class="img-fluid">
-                </div>
-                <div class="col-10">
-                    <nav class="navbar navbar-expand-lg">
+              <nav class="navbar navbar-expand-lg navbar-dark bg-black">
                         <div class="container-fluid">
-                          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                          <a class="navbar-brand" href="#">
+                            <img src="./images/logo.png" alt="logo" class="img-fluid"/>
+                          </a>
+                          <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                             <span class="navbar-toggler-icon"></span>
                           </button>
                           <div class="collapse navbar-collapse" id="navbarSupportedContent">
@@ -67,9 +65,8 @@
                             </div>
                           </div>
                         </div>
-                      </nav>
+                  </nav>
                 </div>
-            </div>
         </header>
         <div class="w-100 my-4">
           <div class="swiper banners">
@@ -194,8 +191,8 @@
               <div class="swiper-pagination"></div>
             </div>
 
-            <div class="d-flex container mt-5 gap-5">
-              <div class="col-6">
+            <div class="d-flex container mt-5 mx-auto flex-column flex-sm-row">
+              <div class="col-xs-12 col-sm-6 col-md-6 pe-sm-2 pe-md-4">
                 <h3 class="text-center fw-bold">PRE ŽENY</h3>
                 <!-- grid 2 columns-->
                 <div class="d-grid categories">
@@ -231,8 +228,8 @@
                   </a>
                 </div>
               </div>  
-              <div class="col-6">
-                <h3 class="text-center fw-bold">PRE MUŽOV</h3>
+              <div class="col-xs-12 col-sm-6 col-md-6 ps-sm-2 ps-md-4">
+                <h3 class="text-center fw-bold mt-4 mt-sm-0">PRE MUŽOV</h3>
                 <!-- grid 2 columns-->
                 <div class="d-grid categories">
                   <a href="#" class="text-decoration-none text-black category d-flex">
@@ -272,10 +269,10 @@
 
           <footer>
               <div class="row">
-                <div class="col-3">
+                <div class="col-xs-12 col-sm-6 col-lg-3">
                   <img src="./images/logo.png" alt="logo" class="img-fluid">
                 </div>
-                <div class="col-3">
+                <div class="col-xs-12 col-sm-6 col-lg-3">
                   <h4>PRE ŽENY</h4>
                   <ul>
                     <li><a href="#">Prstene</a></li>
@@ -285,7 +282,7 @@
                     <li><a href="#">Iné</a></li>
                   </ul>
                 </div>
-                <div class="col-3">
+                <div class="col-xs-12 col-sm-6 col-lg-3">
                   <h4>PRE MUŽOV</h4>
                   <ul>
                     <li><a href="#">Prstene</a></li>
@@ -295,7 +292,7 @@
                     <li><a href="#">Iné</a></li>
                   </ul>
                 </div>
-                <div class="col-3">
+                <div class="col-xs-12 col-sm-6 col-lg-3">
                   <h4>INFORMÁCIE</h4>
                   <ul>
                     <li><a href="#">O nás</a></li>
@@ -314,11 +311,30 @@
           <!-- Initialize Swiper -->
           <script>
             var swiper = new Swiper(".banners", {
-              slidesPerView: 2,
+              slidesPerView: 2.2,
               spaceBetween: 30,
+              loop: true,
+              autoplay: {
+                delay: 2500,
+                disableOnInteraction: true,
+              },
               pagination: {
                 el: ".swiper-pagination",
                 clickable: true,
+              },
+              breakpoints: {
+                320: {
+                  slidesPerView: 1,
+                  spaceBetween: 10,
+                },
+                640: {
+                  slidesPerView: 1.5,
+                  spaceBetween: 20,
+                },
+                1366: {
+                  slidesPerView: 2.2,
+                  spaceBetween: 30,
+                },
               },
             });
 
@@ -328,6 +344,28 @@
               pagination: {
                 el: ".swiper-pagination",
                 clickable: true,
+              },
+              breakpoints: {
+                320: {
+                  slidesPerView: 1,
+                  spaceBetween: 10,
+                },
+                400: {
+                  slidesPerView: 2,
+                  spaceBetween: 20,
+                },
+                768: {
+                  slidesPerView: 3,
+                  spaceBetween: 30,
+                },
+                1024: {
+                  slidesPerView: 4,
+                  spaceBetween: 40,
+                },
+                1366: {
+                  slidesPerView: 5,
+                  spaceBetween: 50,
+                },
               },
             });
           </script>
