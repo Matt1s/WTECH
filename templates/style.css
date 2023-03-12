@@ -84,6 +84,8 @@ header img {
 .featured-products .swiper-slide img {
     height: 280px;
     object-fit: cover;
+    border-top-right-radius: 7px;
+    border-top-left-radius: 7px;
 }
 
 .featured-products a {
