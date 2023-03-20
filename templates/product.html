@@ -191,6 +191,11 @@
                     event.preventDefault();
                     document.querySelector(item.getAttribute('href')).classList.add('active');
                     document.querySelector(item.getAttribute('href')).classList.add('show');
+                    // change active class of clicked nav-link
+                    document.querySelectorAll('.nav-tabs .nav-link').forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                    });
+                    item.classList.add('active');
                     // hide all other tab-panes
                     document.querySelectorAll('.tab-pane').forEach(otherItem => {
                         if (otherItem.id != item.getAttribute('href').replace('#', '')) {
