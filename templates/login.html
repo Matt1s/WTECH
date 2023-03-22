@@ -13,7 +13,8 @@
          <!-- Link Swiper's CSS -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
 
-        <link rel="stylesheet" href="./style.css"/>
+        <link rel="stylesheet" href="./assets/css/main.css"/>
+        <link rel="stylesheet" href="./assets/css/login-register.css"/>
         <script src="./script.js"></script>
     </head>
     <body>
@@ -139,79 +140,6 @@
                 </div>
               </div>
           </footer>
-        
-          <!-- Swiper JS -->
-          <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
-        
-          <!-- Initialize Swiper -->
-          <script>
-            var swiper = new Swiper(".banners", {
-              slidesPerView: 2.2,
-              spaceBetween: 30,
-              loop: true,
-              autoplay: {
-                delay: 2500,
-                disableOnInteraction: true,
-              },
-              pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-              },
-              breakpoints: {
-                320: {
-                  slidesPerView: 1,
-                  spaceBetween: 10,
-                },
-                640: {
-                  slidesPerView: 1.5,
-                  spaceBetween: 20,
-                },
-                1366: {
-                  slidesPerView: 2.2,
-                  spaceBetween: 30,
-                },
-              },
-            });
-
-            var swiperBestsellers = new Swiper(".featured-products", {
-              slidesPerView: 5,
-              spaceBetween: 30,
-              pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-              },
-              breakpoints: {
-                320: {
-                  slidesPerView: 1,
-                  spaceBetween: 10,
-                },
-                400: {
-                  slidesPerView: 1.2,
-                  spaceBetween: 20,
-                },
-                420: {
-                  slidesPerView: 1.5,
-                  spaceBetween: 30,
-                },
-                500: {
-                  slidesPerView: 2,
-                  spaceBetween: 30,
-                },
-                768: {
-                  slidesPerView: 3,
-                  spaceBetween: 30,
-                },
-                1024: {
-                  slidesPerView: 4,
-                  spaceBetween: 40,
-                },
-                1366: {
-                  slidesPerView: 5,
-                  spaceBetween: 50,
-                },
-              },
-            });
-          </script>
         </div>
     </body>
 </html>
