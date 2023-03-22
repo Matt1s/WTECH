@@ -1,3 +1,5 @@
+# Link na figmu: https://www.figma.com/file/G4YUUxnYmQRXZ1wiPkNDpo/WTECH---obchod-so-%C5%A1perkami-(prototypes)?node-id=0%3A1&t=IEuLaM49JlHU0O0q-1
+
 # Semestrálny projekt - elektronický obchod
 
 ## Zadanie
