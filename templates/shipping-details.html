@@ -1,0 +1,276 @@
+<html>
+  <head>
+    <title>HPR - šperky online</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap 5 CDN-->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
+    ></script>
+
+    <link rel="stylesheet" href="./assets/css/main.css" />
+    <link rel="stylesheet" href="./assets/css/cart.css" />
+    <script src="./script.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-black">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">
+            <img src="./images/logo.png" alt="Huba piča riť" class="img-fluid" />
+          </a>  
+          <button
+            class="navbar-toggler ms-auto"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  id="for-men"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Pre mužov
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="for-men">
+                  <li><a class="dropdown-item" href="#">Prstene</a></li>
+                  <li><a class="dropdown-item" href="#">Retiazky</a></li>
+                  <li><a class="dropdown-item" href="#">Náušnice</a></li>
+                  <li><a class="dropdown-item" href="#">Náramky</a></li>
+                  <li><a class="dropdown-item" href="#">Iné</a></li>
+                </ul>
+              </li>
+            </ul>
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  id="for-women"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Pre ženy
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="for-women">
+                  <li><a class="dropdown-item" href="#">Prstene</a></li>
+                  <li><a class="dropdown-item" href="#">Retiazky</a></li>
+                  <li><a class="dropdown-item" href="#">Náušnice</a></li>
+                  <li><a class="dropdown-item" href="#">Náramky</a></li>
+                  <li><a class="dropdown-item" href="#">Iné</a></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="d-flex align-items-center gap-4">
+              <a href="./login.html">
+                <img
+                  src="./images/icons/user-alt.svg"
+                  alt="user icon"
+                  class="img-fluid"
+                />
+              </a>
+              <a href="./cart.html">
+                <img
+                  src="./images/icons/cart.svg"
+                  alt="cart icon"
+                  class="img-fluid"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <div class="m-4 cart-holder">
+      <!-- KONTAKTNE UDAJE -->
+      <div class="d-flex flex-column cart-kosik col-xs-12 col-lg-9">
+        <h4 class="fw-bold text-uppercase">Kontaktné údaje</h2>
+        <div class="input-group">
+            <input type="text" name="fname" id="fname" class="form-control" placeholder="Meno" />
+            <input type="text" name="lname" id="lname" class="form-control" placeholder="Priezvisko" />
+        </div>
+        <div class="input-group">
+            <input type="tel" name="tel" id="tel" class="form-control" placeholder="Tel. číslo" />
+            <input type="email" name="email" id="email" class="form-control" placeholder="Emailová adresa" />
+        </div>
+        <h4 class="fw-bold text-uppercase mt-3">Dodacie údaje</h2>
+        <div class="input-group">
+            <input type="text" name="street" id="street" class="form-control" placeholder="Ulica" />
+            <input type="text" name="number" id="number" class="form-control" placeholder="Číslo" />
+        </div>
+        <div class="input-group">
+            <input type="text" name="city" id="city" class="form-control" placeholder="Mesto" />
+            <input type="text" name="psc" id="psc" class="form-control" placeholder="PSČ" />
+        </div>
+        <input type="text" name="country" id="country" class="form-control" placeholder="Krajina" />
+      </div>
+      <div class="d-flex flex-column cart-summary-holder-with-shipping">
+        <div class="cart-summary-holder">
+            <h5 class="fw-bold text-uppercase">Spôsob dopravy</h2>
+            <div class="cart-summary">
+            <div
+                class="d-flex justify-content-between align-items-center cart-summary-price"
+            >
+                <input type="radio" name="shipping" id="courier" />
+                <label for="shipping">Kuriér</label>
+                <small class="text-muted">4.50€</small>
+            </div>
+            <hr />
+            <div
+                class="d-flex justify-content-between align-items-center cart-summary-price"
+            >
+                <input type="radio" name="shipping" id="packeta" />
+                <label for="shipping">Zásielkovňa</label>
+                <small class="text-muted">3.20€</small>
+            </div>
+            <hr />
+            <div
+                class="d-flex justify-content-between align-items-center cart-summary-price"
+            >
+                <input type="radio" name="shipping" id="post" />
+                <label for="shipping">Pošta</label>
+                <small class="text-muted">5.20€</small>
+            </div>
+            <hr />
+            <div
+            class="d-flex justify-content-between align-items-center cart-summary-price"
+        >
+            <input type="radio" name="shipping" id="free" />
+            <label for="shipping">Doprava zdarma</label>
+            <small class="text-muted">0€</small>
+        </div>
+            </div>
+        </div>      
+        <div class="cart-summary-holder">
+            <h5 class="fw-bold text-uppercase">Spôsob platby</h2>
+            <div class="cart-summary">
+            <div
+                class="d-flex justify-content-between align-items-center cart-summary-price"
+            >
+                <input type="radio" name="payment" id="card" />
+                <label for="shipping">Platba online</label>
+                <small class="text-muted">+0€</small>
+            </div>
+            <hr />
+            <div
+                class="d-flex justify-content-between align-items-center cart-summary-price">
+                <input type="radio" name="payment" id="bank" />
+                <label for="shipping">Platba prevodom</label>
+                <small class="text-muted">+0€</small>
+                
+            </div>
+            <hr />
+            <div
+                class="d-flex justify-content-between align-items-center cart-summary-price"
+            >
+                <input type="radio" name="payment" id="cash" />
+                <label for="shipping">Dobierka</label>
+                <small class="text-muted">+1€</small>
+            </div>
+            </div>
+        </div>   
+        <div class="cart-summary-holder">
+            <h5 class="fw-bold text-uppercase">Sumár objednávky</h2>
+            <div class="cart-summary">
+            <div
+                class="d-flex justify-content-between align-items-center cart-summary-price"
+            >
+                <p>Tovar</p>
+                <p>11.25€</p>
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between cart-summary-price">
+                <p>DPH</p>
+                <p>2.25€</p>
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between cart-total">
+                <p class="fw-bold">SPOLU</p>
+                <p class="fw-bold">13.50€</p>
+            </div>
+            </div>
+            <button
+            class="d-flex text-uppercase btn btn-dark justify-content-between align-items-center cart-summary-button"
+            type="submit"
+            >
+            objednať
+            <img
+                src="./images/icons/chevron-right-figma.svg"
+                alt="arrow right"
+                class="img-fluid"
+            />
+            </button>
+        </div>
+      </div>   
+    </div>
+
+    <footer>
+      <div class="row">
+        <div class="col-xs-12 col-sm-6 col-lg-3">
+          <img src="./images/logo.png" alt="logo" class="img-fluid" />
+        </div>
+        <div class="col-xs-12 col-sm-6 col-lg-3">
+          <h4>PRE ŽENY</h4>
+          <ul>
+            <li><a href="#">Prstene</a></li>
+            <li><a href="#">Retiazky</a></li>
+            <li><a href="#">Náušnice</a></li>
+            <li><a href="#">Náramky</a></li>
+            <li><a href="#">Iné</a></li>
+          </ul>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-lg-3">
+          <h4>PRE MUŽOV</h4>
+          <ul>
+            <li><a href="#">Prstene</a></li>
+            <li><a href="#">Retiazky</a></li>
+            <li><a href="#">Náušnice</a></li>
+            <li><a href="#">Náramky</a></li>
+            <li><a href="#">Iné</a></li>
+          </ul>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-lg-3">
+          <h4>INFORMÁCIE</h4>
+          <ul>
+            <li><a href="#">O nás</a></li>
+            <li><a href="#">Kontakt</a></li>
+            <li><a href="#">Doprava a platba</a></li>
+            <li><a href="#">Obchodné podmienky</a></li>
+            <li><a href="#">Reklamačný poriadok</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
