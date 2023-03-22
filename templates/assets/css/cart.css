@@ -137,7 +137,32 @@
       height: fit-content;
     }
   }
-  
+  .input-group{
+    gap: 1rem;
+  }
+  .cart-holder input{
+    margin: 0.5rem 0;
+    border: 1px solid black;
+    border-radius: 10px!important;
+  }
+  .tablist-profile{
+    margin-right: 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid black;
+  }
+  .hr-mobile{
+    display: none;
+  }
+  @media(max-width: 992px){
+    .tablist-profile{
+      padding-right: 0;
+      order: 1;
+    }
+    .hr-mobile{
+        display: block
+    }
+  }
   @media(max-width: 500px){
     .grid-6{
       grid-template-columns: repeat(2, 1fr);
