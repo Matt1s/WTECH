@@ -14,7 +14,22 @@
       margin-left: 0;
     }
   }
-  
+
+  .cart-summary-holder-with-shipping .cart-summary-price{
+    height: 30px;
+  }
+  .cart-summary-holder-with-shipping .cart-summary{
+    border-radius: 10px;
+    padding-bottom: 1rem
+  }
+  .cart-summary-holder .cart-summary{
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .cart-summary-holder-with-shipping hr{
+    position: relative;
+    top: 5px;
+  }
   .grid-6 {
     display: grid;
     grid-template-columns: 10fr 35fr 10fr 15fr 22fr 8fr;
