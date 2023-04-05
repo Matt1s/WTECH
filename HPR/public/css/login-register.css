@@ -1,0 +1,13 @@
+
+/* login & register */
+.login-box {
+    padding: 3rem 5rem;
+    border-radius: 15px;
+    box-shadow: 0 0 4px 2px rgba(0, 0, 0, 0.25);
+    width: 95%;
+    max-width: 500px;
+  }
+  
+  .login-box input {
+    font-weight: 500;
+  }
