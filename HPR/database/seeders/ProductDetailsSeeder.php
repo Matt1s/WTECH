@@ -1,0 +1,27 @@
+<?php 
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use App\Models\ProductDetails;
+use App\Models\Category;
+use App\Models\Brand;
+use Faker\Factory as Faker;
+class ProductDetailsSeeder extends Seeder
+{
+    public function run()
+    {
+        $faker = Faker::create();
+
+        for ($i=0; $i < 10; $i++) { 
+            $productDetails = ProductDetails::create([
+                'name' => $faker->unique()->word(),
+                'description' => $faker->paragraph(),
+                'category_id' => Category::inRandomOrder()->first()->id,
+                'brand_id' => Brand::inRandomOrder()->first()->id,
+            ]);
+        }
+    }
+}
+
+?>

@@ -1,6 +1,10 @@
 <?php
 
+namespace App\Http\Controllers;
+
+
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,11 +21,13 @@ Route::get('/', function () {
     return view('index');
 });
 
-Route::get('/category', function () {
-    return view('category');
-});
+Route::get('/category/{name}', [CategoryController::class, 'index']);
+
 
 Route::get('/login', function () {
     return view('login');
 });
 
+Route::get('/product', function () {
+    return view('product');
+});
