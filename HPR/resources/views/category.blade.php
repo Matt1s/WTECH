@@ -103,7 +103,7 @@
                     </div>
                 </div>
                 <div class="products-grid ps-lg-3">
-                    @foreach ($category->products as $product)
+                    @foreach ($products as $product)
                         <div class="product">
                           	<img src="./images/products/product.png" alt="Produkt">
 							<a href="#" class="text-decoration-none text-black">

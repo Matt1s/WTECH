@@ -20,11 +20,36 @@ class CategoryController extends Controller
         $product_details = ProductDetails::where('category_id', $category->id)->get();
 
         echo $product_details;
-        echo '<h2>'.$product_details[0]->id.'</h2>';
 
-        $products = Product::where('product_details_id', $product_details[0]->id)->get();
+        $product_details_ids = array();
 
+        for ($i=0; $i < count($product_details); $i++) { 
+            array_push($product_details_ids, $product_details[$i]->id);
+        }
+
+        $products = Product::whereIn('product_details_id', $product_details_ids)->get();
+
+        echo "produkty: ";
         echo $products;
+
+        $products_display_ready = array();
+
+        for ($i=0; $i < count($products); $i++) { 
+            $product_details = ProductDetails::where('id', $products[$i]->product_details_id)->first();
+            $product = array(
+                'id' => $products[$i]->id,
+                'name' => $product_details->name,
+                'description' => $product_details->description,
+                'price' => $products[$i]->price,
+                'image' => $products[$i]->image,
+            );
+            array_push($products_display_ready, $product);
+        }
+
+
+        return view('category', [
+            'products' => $products_display_ready,
+        ]);
 
     }
 }
