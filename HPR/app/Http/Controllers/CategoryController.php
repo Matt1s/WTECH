@@ -13,7 +13,7 @@ class CategoryController extends Controller
     {
         echo $categoryName;
 
-        $category = Category::where('name', ucfirst($categoryName))->first();
+        $category = Category::where('id', ucfirst($categoryName))->first();
 
         echo $category;
 
@@ -46,6 +46,8 @@ class CategoryController extends Controller
             array_push($products_display_ready, $product);
         }
 
+        echo "produkty gotowe do wyswietlenia: ";
+        print_r( $products_display_ready);
 
         return view('category', [
             'products' => $products_display_ready,

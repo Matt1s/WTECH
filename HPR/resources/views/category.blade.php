@@ -1,6 +1,8 @@
 @extends('layout')
 @section('content')
+
 <link rel="stylesheet" href="{{ asset('css/category.css') }}">
+<x-header />
 <div class="container-fluid row my-5 category-container">
             <div class="col-lg-3 col-xl-2 filter" id="filter">
                 <div class="filter-group">
@@ -105,24 +107,24 @@
                 <div class="products-grid ps-lg-3">
                     @foreach ($products as $product)
                         <div class="product">
-                          	<img src="./images/products/product.png" alt="Produkt">
+                          	<img src="..\images\products\product.png" alt="Produkt">
 							<a href="#" class="text-decoration-none text-black">
-                            	<h2>{{ $product->name }}</h2>
-                            	<p class="price">{{ $product->description }}</p>
-								<img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
+                            	<h2>{{ $product['name'] }}</h2>
+                            	<p class="price">{{ $product['price'] }}</p>
+								<img src="..\images\icons\chevron-right.svg" alt="arrow right" class="img-fluid">
 							</a>
                         </div>
-                    @endforeach
+                        @endforeach
                 </div>
                 <button class="btn-show-filter btn btn-dark">Zobraziť filter</button>
                 <!-- pagination -->
                 <div class="pagination">
-                    <a href="#"><img src="./images/icons/chevron-right.svg" alt="arrow left" class="img-fluid" style="transform:rotate(180deg)"></a>
+                    <a href="#"><img src="..\images\icons\chevron-right.svg" alt="arrow left" class="img-fluid" style="transform:rotate(180deg)"></a>
                     <a href="#" class="active">1</a>
                     <a href="#">2</a>
                     <a href="#">...</a>
                     <a href="#">5</a>
-                    <a href="#"><img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid"></a>
+                    <a href="#"><img src="..\images\icons\chevron-right.svg" alt="arrow right" class="img-fluid"></a>
                 </div>
             </div>
         </div>

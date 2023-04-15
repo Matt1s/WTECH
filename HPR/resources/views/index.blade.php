@@ -1,7 +1,7 @@
 @extends('layout')
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/homepage.css') }}">
-
+<x-header />
 <div class="w-100 my-4">
     <div class="swiper banners">
     <div class="swiper-wrapper">

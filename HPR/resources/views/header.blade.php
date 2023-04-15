@@ -30,6 +30,7 @@
                 Pre mužov
                 </a>
                 <ul class="dropdown-menu" aria-labelledby="for-men">
+
                 <li><a class="dropdown-item" href="#">Prstene</a></li>
                 <li><a class="dropdown-item" href="#">Retiazky</a></li>
                 <li><a class="dropdown-item" href="#">Náušnice</a></li>

@@ -1,6 +1,5 @@
 
 @include('head')
-@include('header')
     <main>
         @yield('content')
     </main>

@@ -31,3 +31,4 @@ Route::get('/login', function () {
 Route::get('/product', function () {
     return view('product');
 });
+
