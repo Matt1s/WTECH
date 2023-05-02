@@ -1,9 +1,13 @@
-<div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-    <div>
-        {{ $logo }}
-    </div>
+@extends('layout')
+@section('content')
 
-    <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+<link rel="stylesheet" href="./css/login-register.css"/>
+
+<x-header />
+<div class="container-fluid my-1 my-md-5 d-flex justify-content-center">
+    <div class="d-flex justify-content-center m-5 login-box">
         {{ $slot }}
     </div>
 </div>
+
+@endsection
