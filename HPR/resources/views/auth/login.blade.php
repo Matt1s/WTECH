@@ -38,7 +38,7 @@
                 </button>
 
                 @if (Route::has('password.request'))
-                    <a class="underline text-sm text-gray-600 hover:text-gray-900" href="{{ route('password.request') }}">
+                    <a class="link-dark" href="{{ route('password.request') }}">
                         {{ __('Forgot your password?') }}
                     </a>
                 @endif
@@ -47,7 +47,7 @@
             <small class="d-flex justify-content-center mt-2 text-center">
                   
                   Ešte nemáš účet?&nbsp;
-                  <a class="link-dark" href="./register.html">Zaregistrujte sa</a>
+                  <a class="link-dark" href="{{ route('register') }}">Zaregistrujte sa</a>
                 </small>
             </div>
         </form>
