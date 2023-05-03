@@ -10,73 +10,41 @@
                     <!-- slider input range 2 dots -->
                     <!-- https://stackoverflow.com/questions/4753946/html-slider-with-two-inputs-possible -->
                     <section class="range-slider price">
-                        <span class="rangeValues"></span>
-                        <input value="6" min="6" max="6000" step="6" type="range">
-                        <input value="6000" min="6" max="6000" step="6" type="range">
+                        <span class="rangeValues">{{$min_price}}</span>
+                        <input value="<?php $min_price ?>" min="<?php $min_price ?>" max="<?php $max_price ?>" step="10" type="range">
+                        <input value="<?php $max_price ?>" min="<?php $min_price ?>" max="<?php $max_price ?>" step="10" type="range">
                     </section>
                 </div>
                 <div class="filter-group">
                     <p>MATERIÁL</p>
                     <!-- checkboxes 2 columns 3 rows -->
                     <div class="filter-checkboxes">
+                        @foreach($materials as $material)
                         <div class="checkbox-wrapper">
-                            <input type="checkbox" for="material" name="zlato" value="Zlato">
-                            <label for="material">Zlato</label>
+                            <input type="checkbox" for="material" name="material" value="{{ $material }}">
+                            <label for="material">{{ $material }}</label>
                         </div>
-                        <div class="checkbox-wrapper">
-                            <input type="checkbox" for="material" name="striebro" value="Striebro">
-                            <label for="material">Striebro</label>
-                        </div>
-                        <div class="checkbox-wrapper">
-                            <input type="checkbox" for="material" name="chirurgicka-ocel" value="Chirurgická oceľ">
-                            <label for="material">Chirurgická oceľ</label>
-                        </div>
-                        <div class="checkbox-wrapper">
-                            <input type="checkbox" for="material" name="diamant" value="Diamant">
-                            <label for="material">Diamant</label>
-                        </div>
-                        <div class="checkbox-wrapper">
-                            <input type="checkbox" for="material" name="bizuteria" value="Bižutéria">
-                            <label for="material">Bižutéria</label>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
                 <div class="filter-group">
                     <p>ZNAČKA</p>
                     <!-- checkboxes 2 columns 3 rows -->
                     <div class="filter-checkboxes">
+                        @foreach($brands as $brand)
                         <div class="checkbox-wrapper">
-                            <input type="checkbox" for="brand" name="swarowski" value="Swarowski">
-                            <label for="brand">Swarowski</label>
+                            <input type="checkbox" for="brand" name="brand" value="{{ $brand }}">
+                            <label for="brand">{{ $brand }}</label>
                         </div>
-                        <div class="checkbox-wrapper">
-                            <input type="checkbox" for="brand" name="royal-diamonds" value="Royal Diamonds">
-                            <label for="brand">Royal Diamonds</label>
-                        </div>
-                        <div class="checkbox-wrapper">
-                            <input type="checkbox" for="brand" name="mikus-diamonds" value="Mikuš Diamonds">
-                            <label for="brand">Mikuš Diamonds</label>
-                        </div>
-                        <div class="checkbox-wrapper">
-                            <input type="checkbox" for="brand" name="swarowski" value="Swarowski">
-                            <label for="brand">Swarowski</label>
-                        </div>
-                        <div class="checkbox-wrapper">
-                            <input type="checkbox" for="brand" name="royal-diamonds" value="Royal Diamonds">
-                            <label for="brand">Royal Diamonds</label>
-                        </div>
-                        <div class="checkbox-wrapper">
-                            <input type="checkbox" for="brand" name="mikus-diamonds" value="Mikuš Diamonds">
-                            <label for="brand">Mikuš Diamonds</label>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
                 <div class="filter-group">
                     <p>VEĽKOSŤ</p>
                     <section class="range-slider size">
-                        <span class="rangeValues"></span>
-                        <input value="49" min="49" max="72" step="1" type="range">
-                        <input value="72" min="49" max="72" step="1" type="range">
+                        <span class="rangeValues">{{ $min_size }} - {{ $max_size }}</span>
+                        <input value="<?php $min_size ?>" min="<?php $min_size ?>" max="<?php $max_size ?>" type="range">
+                        <input value="<?php $max_size ?>" min="<?php $min_size ?>" max="<?php $max_size ?>" type="range">
                     </section>
                 </div>
             </div>
@@ -160,7 +128,7 @@
                         var sliders = sliderSections[x].getElementsByTagName("input");
                         for( var y = 0; y < sliders.length; y++ ){
                         if( sliders[y].type ==="range" ){
-                            sliders[y].oninput = getVals;
+                            /*sliders[y].oninput = getVals*/;
                             // Manually trigger event first time to display values
                             sliders[y].oninput();
                         }

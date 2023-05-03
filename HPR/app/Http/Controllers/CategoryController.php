@@ -1,7 +1,9 @@
-<?php 
+<?php
 
 namespace App\Http\Controllers;
 
+use App\Models\Material;
+use App\Models\Brand;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\Product;
@@ -23,29 +25,30 @@ class CategoryController extends Controller
 
         $product_details_ids = array();
 
-        for ($i=0; $i < count($product_details); $i++) { 
+        for ($i = 0; $i < count($product_details); $i++) {
             array_push($product_details_ids, $product_details[$i]->id);
             // echo $product_details[$i]->id;
         }
 
-       
+
 
         // $products = Product::whereIn('product_details_id', $product_details_ids)->get();
 
         // from product get first product of each product_details_id
         $products = array();
-        for ($i=0; $i < count($product_details_ids); $i++) { 
+        for ($i = 0; $i < count($product_details_ids); $i++) {
 
-                $product = Product::where('product_details_id', $product_details_ids[$i])->first();
-                if($product == null) continue;
-                array_push($products, $product);
-                echo $product;
+            $product = Product::where('product_details_id', $product_details_ids[$i])->first();
+            if ($product == null)
+                continue;
+            array_push($products, $product);
+            echo $product;
         }
 
 
         $products_display_ready = array();
 
-        for ($i=0; $i < count($products); $i++) {
+        for ($i = 0; $i < count($products); $i++) {
             $product_details = ProductDetails::where('id', $products[$i]->product_details_id)->first();
             $product = array(
                 'id' => $products[$i]->product_details_id,
@@ -57,10 +60,40 @@ class CategoryController extends Controller
             array_push($products_display_ready, $product);
         }
 
+        // Get minimum price from products, that matches the category_id in table product_details
+        $min_price = Product::whereIn('product_details_id', $product_details_ids)->min('price');
+        echo "Min price: " . $min_price;
+
+        $max_price = Product::whereIn('product_details_id', $product_details_ids)->max('price');
+        echo "Max price: " . $max_price;
+
+        // Find all Material, select only name
+        $materials = Material::all()->pluck('name');
+
+        echo $materials;
+
+        // Find all Brands, select only name
+        $brands = Brand::all()->pluck('name');
+
+
+        // Find all Product.sizes, match by connecting table product_details and category, find min sizes and max sizes
+        $min_size = Product::whereIn('product_details_id', $product_details_ids)->min('size');
+        $max_size = Product::whereIn('product_details_id', $product_details_ids)->max('size');
+
+
+        echo $min_size;
+        echo $max_size;
 
         return view('category', [
             'products' => $products_display_ready,
+            'min_price' => $min_price,
+            'max_price' => $max_price,
+            'materials' => $materials,
+            'brands' => $brands,
+            'min_size' => $min_size,
+            'max_size' => $max_size,
         ]);
+
 
     }
 }
