@@ -64,7 +64,37 @@ class CategoryController extends Controller
             }
         }
 
+        // filter products by material
+        if (isset($_GET['material'])) {
 
+            // split by comma
+            $materials = explode(",", $_GET['material']);
+            print_r($materials);
+
+            // find category ID by name
+            $material_ids = array();
+            for ($i = 0; $i < count($materials); $i++) {
+                $material = Material::where('name', $materials[$i])->first();
+                array_push($material_ids, $material->id);
+            }
+
+            print_r($material_ids);
+
+            // find product_details_id by material_id
+            for ($i = 0; $i < count($material_ids); $i++) {
+                $product_details = ProductDetails::where('material_id', $material_ids[$i])->get();
+                for ($j = 0; $j < count($product_details); $j++) {
+                    array_push($product_details_ids, $product_details[$j]->id);
+                }
+            }
+
+            print_r($product_details_ids);
+        }
+
+        // TODO: sort by POPULARITY, NEWEST
+
+
+        // TODO: Merge this with the code above, where category is being selected
         $products_display_ready = array();
 
         for ($i = 0; $i < count($products); $i++) {
