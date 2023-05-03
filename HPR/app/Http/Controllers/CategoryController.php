@@ -32,6 +32,8 @@ class CategoryController extends Controller
 
 
 
+
+
         // $products = Product::whereIn('product_details_id', $product_details_ids)->get();
 
         // from product get first product of each product_details_id
@@ -39,10 +41,27 @@ class CategoryController extends Controller
         for ($i = 0; $i < count($product_details_ids); $i++) {
 
             $product = Product::where('product_details_id', $product_details_ids[$i])->first();
-            if ($product == null)
+
+            if ($product == null) {
                 continue;
+            }
+
+
             array_push($products, $product);
             echo $product;
+        }
+
+        // sort products by price
+        if (isset($_GET['order'])) {
+            if ($_GET['order'] == "cheapest") {
+                usort($products, function ($a, $b) {
+                    return $a->price <=> $b->price;
+                });
+            } else if ($_GET['order'] == "most-expensive") {
+                usort($products, function ($a, $b) {
+                    return $b->price <=> $a->price;
+                });
+            }
         }
 
 
