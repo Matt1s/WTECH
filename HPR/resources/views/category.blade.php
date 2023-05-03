@@ -21,7 +21,7 @@
                     <div class="filter-checkboxes">
                         @foreach($materials as $material)
                         <div class="checkbox-wrapper">
-                            <input type="checkbox" for="material" name="material" value="{{ $material }}">
+                            <input type="checkbox" for="material" name="material" onclick="addFilter('material', '{{ $material }}')" value="{{ $material }}">
                             <label for="material">{{ $material }}</label>
                         </div>
                         @endforeach
@@ -33,7 +33,7 @@
                     <div class="filter-checkboxes">
                         @foreach($brands as $brand)
                         <div class="checkbox-wrapper">
-                            <input type="checkbox" for="brand" name="brand" value="{{ $brand }}">
+                            <input type="checkbox" for="brand" name="brand" onclick="addFilter('brand' , '{{ $brand }}')" value="{{ $brand }}">
                             <label for="brand">{{ $brand }}</label>
                         </div>
                         @endforeach
@@ -101,64 +101,186 @@
         </div>
         <script>
             function getVals(){
-                    // Get slider values
-                    var parent = this.parentNode;
-                    var slides = parent.getElementsByTagName("input");
-                    var slide1 = parseFloat( slides[0].value );
-                    var slide2 = parseFloat( slides[1].value );
-                    // Neither slider will clip the other, so make sure we determine which is larger
-                    if(slide1 > slide2){ 
-                        var tmp = slide2; slide2 = slide1; slide1 = tmp; 
-                    }
-                    
-                    var displayElement = parent.getElementsByClassName("rangeValues")[0];
-                        console.log(displayElement.parentNode);
-                    var parentNode = displayElement.parentNode;
-                    if(parentNode.classList.contains("size")){
-                        displayElement.innerHTML = slide1 + " - " + slide2;
-                    } else if(parentNode.classList.contains("price")){
-                        displayElement.innerHTML = slide1 + "€ - " + slide2 + "€";
+                // Get slider values
+                var parent = this.parentNode;
+                var slides = parent.getElementsByTagName("input");
+                var slide1 = parseFloat( slides[0].value );
+                var slide2 = parseFloat( slides[1].value );
+                // Neither slider will clip the other, so make sure we determine which is larger
+                if(slide1 > slide2){ 
+                    var tmp = slide2; slide2 = slide1; slide1 = tmp; 
+                }
+                
+                var displayElement = parent.getElementsByClassName("rangeValues")[0];
+                    console.log(displayElement.parentNode);
+                var parentNode = displayElement.parentNode;
+                if(parentNode.classList.contains("size")){
+                    displayElement.innerHTML = slide1 + " - " + slide2;
+                } else if(parentNode.classList.contains("price")){
+                    displayElement.innerHTML = slide1 + "€ - " + slide2 + "€";
+                }
+            }
+
+            window.onload = function(){
+
+                // Check input[type=checkbox] by finding ? or & Material= in URL, divided by comma
+                var url = window.location.href;
+                var allMaterials = url.split("material=")[1];
+                if(allMaterials != undefined){
+                    var materials = allMaterials.split("&")[0].split(",");
+                    var checkboxes = document.querySelectorAll("input[name=material]");
+                    for(var i = 0; i < checkboxes.length; i++){
+                        for(var j = 0; j < materials.length; j++){
+                            if(checkboxes[i].value == materials[j]){
+                                checkboxes[i].checked = true;
+                            }
+                        }
                     }
                 }
 
-                window.onload = function(){
+                var allBrands = url.split("brand=")[1];
+                if(allBrands != undefined){
+                    var brands = allBrands.split("&")[0].split(",");
+                    var checkboxes = document.querySelectorAll("input[name=brand]");
+                    for(var i = 0; i < checkboxes.length; i++){
+                        for(var j = 0; j < brands.length; j++){
+                            if(checkboxes[i].value == brands[j]){
+                                checkboxes[i].checked = true;
+                            }
+                        }
+                    }
+                }
+
                 // Initialize Sliders
                 var sliderSections = document.getElementsByClassName("range-slider");
-                    for( var x = 0; x < sliderSections.length; x++ ){
-                        var sliders = sliderSections[x].getElementsByTagName("input");
-                        for( var y = 0; y < sliders.length; y++ ){
+                for( var x = 0; x < sliderSections.length; x++ ){
+                    var sliders = sliderSections[x].getElementsByTagName("input");
+                    for( var y = 0; y < sliders.length; y++ ){
                         if( sliders[y].type ==="range" ){
                             /*sliders[y].oninput = getVals*/;
                             // Manually trigger event first time to display values
-                            sliders[y].oninput();
-                        }
+                            //sliders[y].oninput();
                         }
                     }
                 }
-                var filterShown = false;
-                var filter = document.querySelector("#filter");
-                var filterToggleBtn = document.querySelector(".btn-show-filter");
+            }
+                
+            var filterShown = false;
+            var filter = document.querySelector("#filter");
+            var filterToggleBtn = document.querySelector(".btn-show-filter");
 
-                // create element blocker and append it to body
-                var blocker = document.createElement("div");
-                blocker.classList.add("blocker");
-                document.body.appendChild(blocker);
+            // create element blocker and append it to body
+            var blocker = document.createElement("div");
+            blocker.classList.add("blocker");
+            document.body.appendChild(blocker);
 
-                filterToggleBtn.addEventListener("click", function(){
-                    if(filterShown){
-                        filter.classList.remove("show");
-                        blocker.classList.remove("show");
-                        filterShown = false;
-                        filterToggleBtn.innerHTML = "Zobraziť filter";
+            filterToggleBtn.addEventListener("click", function(){
+                if(filterShown){
+                    filter.classList.remove("show");
+                    blocker.classList.remove("show");
+                    filterShown = false;
+                    filterToggleBtn.innerHTML = "Zobraziť filter";
+                } else {
+                    filter.classList.add("show");
+                    blocker.classList.add("show");
+                    filterShown = true;
+                    filterToggleBtn.innerHTML = "Skryť filter";
+                }
+            });
+
+            function buildURL(inputName, inputValue, add){
+                var url = window.location.href;
+                if(add){
+                    if(url.indexOf("?") != -1){
+                        var urlSplit = url.split("?");
+                        var urlParams = urlSplit[1].split("&");
+                        var newUrl = urlSplit[0] + "?";
+                        var found = false;
+                        for(var i = 0; i < urlParams.length; i++){
+                            var param = urlParams[i].split("=");
+                            if(param[0] == inputName){
+                                found = true;
+                                // join inputValue with other values of the same inputName (divided by comma)
+                                param[1] += "," + inputValue;
+                                // replace old value with new one
+                                urlParams[i] = param[0] + "=" + param[1];
+                            }
+                        }
+                        if(!found){
+                            urlParams.push(inputName + "=" + inputValue);
+                        }
+                        for(var i = 0; i < urlParams.length; i++){
+                            if(i != 0){
+                                newUrl += "&";
+                            }
+                            newUrl += urlParams[i];
+                        }
+                        return newUrl;
                     } else {
-                        filter.classList.add("show");
-                        blocker.classList.add("show");
-                        filterShown = true;
-                        filterToggleBtn.innerHTML = "Skryť filter";
+                        return url + "?" + inputName + "=" + inputValue;
                     }
-                });
+                } else {
+                    // remove inputValue from URL
+                    var urlSplit = url.split("?");
+                    var urlParams = urlSplit[1].split("&");
+                    var newUrl = urlSplit[0] + "?";
+                    for(var i = 0; i < urlParams.length; i++){
+                        var param = urlParams[i].split("=");
+                        if(param[0] == inputName){
+                            var values = param[1].split(",");
+                            var newValues = [];
+                            for(var j = 0; j < values.length; j++){
+                                if(values[j] != inputValue){
+                                    newValues.push(values[j]);
+                                }
+                            }
+                            if(newValues.length > 0){
+                                newUrl += param[0] + "=" + newValues[0];
+                                for(var j = 1; j < newValues.length; j++){
+                                    newUrl += "," + newValues[j];
+                                }
+                            }
+                        } else {
+                            newUrl += param[0] + "=" + param[1];
+                        }
+                        if(i != urlParams.length - 1){
+                            newUrl += "&";
+                        }
+                    }
 
-               
+                    // if there is nothing after ? in URL, remove ?
+                    if(newUrl[newUrl.length - 1] == "?"){
+                        newUrl = newUrl.substring(0, newUrl.length - 1);
+                    }
+
+                    return newUrl;
+                }
+            }
+
+            function addFilter(inputName,valueName) {
+                // get value of the checkbox clicked
+
+                console.log(inputName, valueName)
+                var nameInputs = document.querySelectorAll(`input[name="${inputName}"`);
+
+                let clickedMaterial = null;
+
+                for(var i = 0; i < nameInputs.length; i++) {
+                    if(nameInputs[i].value == valueName) {
+                        nameInputs.checked = !nameInputs.checked;
+                        clickedMaterial = nameInputs[i];
+                    }
+                }
+
+                console.log(clickedMaterial.checked)
+
+                if(clickedMaterial.checked) {
+                    // add new material to URL
+                    window.location.href = buildURL(inputName, valueName, true);
+                } else {
+                    window.location.href = buildURL(inputName, valueName, false);
+                }
+            }
 
 
         </script>
