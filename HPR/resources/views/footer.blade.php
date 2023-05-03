@@ -1,7 +1,7 @@
 <footer>
     <div class="row">
               <div class="col-xs-12 col-sm-6 col-lg-3">
-                <img src="./images/logo.png" alt="logo" class="img-fluid" />
+                <img src="../images/logo.png" alt="logo" class="img-fluid" />
               </div>
               <div class="col-xs-12 col-sm-6 col-lg-3">
                 <h4>PRE ŽENY</h4>

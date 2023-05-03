@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,7 +29,4 @@ Route::get('/login', function () {
     return view('login');
 });
 
-Route::get('/product', function () {
-    return view('product');
-});
-
+Route::get('/product/{id}', [ProductController::class, 'index']);

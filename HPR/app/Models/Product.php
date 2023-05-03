@@ -10,10 +10,8 @@ class Product extends Model
     protected $fillable = [
         'price',
         'product_details_id',
-        'material_id',
         'size',
         'state',
-        'gallery_id',
         'quantity'
     ];
 
@@ -29,13 +27,5 @@ class Product extends Model
         return $this->belongsTo(ProductDetails::class);
     }
 
-    public function material()
-    {
-        return $this->belongsTo(Material::class);
-    }
-
-    public function gallery()
-    {
-        return $this->belongsTo(Gallery::class);
-    }
+  
 }

@@ -3,7 +3,7 @@
         <nav class="navbar navbar-expand-lg navbar-dark bg-black">
             <div class="container-fluid">
             <a class="navbar-brand" href="#">
-                <img src="./images/logo.png" alt="logo" class="img-fluid" />
+                <img src="../images/logo.png" alt="logo" class="img-fluid" />
             </a>
             <button
                 class="navbar-toggler ms-auto"
@@ -58,14 +58,14 @@
             <div class="d-flex align-items-center gap-4">
             <a href="./login.html">
                 <img
-                src="./images/icons/user-alt.svg"
+                src="..\images\icons\user-alt.svg"
                 alt="user icon"
                 class="img-fluid"
                 />
             </a>
             <a href="./cart.html">
                 <img
-                src="./images/icons/cart.svg"
+                src="..\images\icons\cart.svg"
                 alt="cart icon"
                 class="img-fluid"
                 />

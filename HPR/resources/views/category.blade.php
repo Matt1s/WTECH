@@ -108,7 +108,9 @@
                     @foreach ($products as $product)
                         <div class="product">
                           	<img src="..\images\products\product.png" alt="Produkt">
-							<a href="#" class="text-decoration-none text-black">
+                           
+							<a href="http://127.0.0.1:8000/product/{{$product['id']}}" class="text-decoration-none text-black">
+
                             	<h2>{{ $product['name'] }}</h2>
                             	<p class="price">{{ $product['price'] }}</p>
 								<img src="..\images\icons\chevron-right.svg" alt="arrow right" class="img-fluid">

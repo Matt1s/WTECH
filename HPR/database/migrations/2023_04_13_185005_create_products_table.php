@@ -12,10 +12,8 @@ class CreateProductsTable extends Migration
             $table->id();
             $table->double('price');
             $table->foreignId('product_details_id')->constrained('product_details');
-            $table->foreignId('material_id')->constrained('materials');
             $table->double('size');
             $table->integer('state');
-            $table->foreignId('gallery_id')->constrained('galleries');
             $table->integer('quantity');
             $table->timestamps();
         });
