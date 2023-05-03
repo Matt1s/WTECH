@@ -52,10 +52,8 @@
             <div class="col-lg-9 col-xl-10 row category-contents ms-ml-2">
                 <div class="row my-2 w-100 p-0">
                     <div class="col-sm-12 col-xl-8 p-0 ps-lg-3">
-                        <h1 class="fw-bold display-3">Mužské prstene</h1>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam vulputate ante eget risus maximus, 
-                            a viverra libero condimentum. Maecenas luctus, nisi tempor hendrerit tempus, sem sapien bibendum leo, 
-                            tincidunt accumsan nulla nunc vel orci.</p>
+                        <h1 class="fw-bold display-3">{{ $category->name }}</h1>
+                        <!--p>TU BY MAL BYT DESCRIPTION ALE NIE JE V MODELI</p-->
                             
                     </div>
                     <div class="col-sm-12 col-xl-4 d-flex align-items-end justify-content-end ordering">
@@ -64,10 +62,11 @@
                             <div class="input-group-prepend">
                             <button class="btn btn-outline-secondary" type="button">Zoradiť podľa</button>
                             </div>
-                            <select class="custom-select" id="inputGroupSelect03">
-                            <option selected value="1">popularita</option>
-                            <option value="2">novinky</option>
-                            <option value="3">najlacnejšie</option>
+                            <select class="custom-select" name="order" onchange="addFilter('order', this.value)">
+                                <option selected value="popularity">popularita</option>
+                                <option value="newest">novinky</option>
+                                <option value="cheapest">najlacnejšie</option>
+                                <option value="most-expensive">najdrahšie</option>
                             </select>
                         </div>
                     </div>
@@ -192,6 +191,25 @@
             function buildURL(inputName, inputValue, add){
                 var url = window.location.href;
                 url = decodeURIComponent(url);
+                if(inputName == 'order'){
+                    if(url.indexOf("order=") == -1){
+                        if(url.indexOf("?") == -1){
+                            return url + "?order=" + inputValue;
+                        } else {
+                            return url + "&order=" + inputValue;
+                        }
+                    } else {
+                        // replace old value with new one
+                        var urlSplit = url.split("order=");
+                        var urlParams = urlSplit[1].split("&");
+                        if(urlParams[1] != undefined){
+                            urlParams[0] = inputValue +'&'+ urlParams[1];
+                        } else {
+                            urlParams[0] = inputValue;
+                        }
+                        return urlSplit[0] + "order=" + urlParams[0];
+                    }
+                }
                 if(add){
                     if(url.indexOf("?") != -1){
                         var urlSplit = url.split("?");
@@ -265,18 +283,21 @@
                 console.log(inputName, valueName)
                 var nameInputs = document.querySelectorAll(`input[name="${inputName}"`);
 
+
                 let clickedMaterial = null;
 
-                for(var i = 0; i < nameInputs.length; i++) {
-                    if(nameInputs[i].value == valueName) {
-                        nameInputs.checked = !nameInputs.checked;
-                        clickedMaterial = nameInputs[i];
+                if(inputName !== "order"){
+                    for(var i = 0; i < nameInputs.length; i++) {
+                        if(nameInputs[i].value == valueName) {
+                            nameInputs.checked = !nameInputs.checked;
+                            clickedMaterial = nameInputs[i];
+                        }
                     }
+
+                    console.log(clickedMaterial.checked)
                 }
 
-                console.log(clickedMaterial.checked)
-
-                if(clickedMaterial.checked) {
+                if(inputName=="order" || clickedMaterial.checked ) {
                     // add new material to URL
                     window.location.href = buildURL(inputName, valueName, true);
                 } else {

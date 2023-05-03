@@ -67,13 +67,13 @@ class CategoryController extends Controller
         $max_price = Product::whereIn('product_details_id', $product_details_ids)->max('price');
         echo "Max price: " . $max_price;
 
-        // Find all Material, select only name
-        $materials = Material::all()->pluck('name');
+        // Find all Material, select only name, unique
+        $materials = Material::all()->pluck('name')->unique();
 
         echo $materials;
 
         // Find all Brands, select only name
-        $brands = Brand::all()->pluck('name');
+        $brands = Brand::all()->pluck('name')->unique();
 
 
         // Find all Product.sizes, match by connecting table product_details and category, find min sizes and max sizes
@@ -85,6 +85,7 @@ class CategoryController extends Controller
         echo $max_size;
 
         return view('category', [
+            'category' => $category,
             'products' => $products_display_ready,
             'min_price' => $min_price,
             'max_price' => $max_price,
