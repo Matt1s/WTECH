@@ -56,7 +56,19 @@
             </li>
             </ul>
             <div class="d-flex align-items-center gap-4">
-            <a href="./login.html">
+            <<div class="mt-3 space-y-1">
+                <!-- Authentication -->
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+
+                    <x-responsive-nav-link :href="route('logout')"
+                            onclick="event.preventDefault();
+                                        this.closest('form').submit();">
+                        {{ __('Log Out') }}
+                    </x-responsive-nav-link>
+                </form>
+            </div>
+            <a href="{{ route('login') }}">
                 <img
                 src="..\images\icons\user-alt.svg"
                 alt="user icon"
