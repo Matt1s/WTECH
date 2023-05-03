@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
-
+use App\Http\Controllers\CartController;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,7 +26,10 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth'])->name('dashboard');
 
-Route::get('/product/{id}', [ProductController::class, 'index']);
+Route::get('/product/{product_details_id}', [ProductController::class, 'index']);
+
+Route::post('/add-to-cart', [CartController::class, 'addToCart']);
+
 
 require __DIR__.'/auth.php';
 

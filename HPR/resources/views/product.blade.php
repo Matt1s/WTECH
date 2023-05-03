@@ -84,14 +84,27 @@
                                     <li>59</li>
                                     <li>72</li> -->
 
-                                    @foreach($products as $product)
-                                        <li>{{ $product['size'] }}</li>
-                                    @endforeach
-
+                                    @for ($i = 0; $i < count($products); $i++)
+                                        <li>{{ $products[$i]['size'] }}</li>
+                                    @endfor
+                                    
+                                
 
                                 </ul>
+                                @for ($i = 0; $i < count($products); $i++)
+                                       <p class="product-id"  style="display:none"   >{{ $products[$i]['id'] }}</p>
+                                @endfor
+
                             </div>
                         </div>
+
+                        <div>
+                            <p class="fw-bold">Cena</p>
+                           
+                           <p>{{ $products[0]['price'] }} €</p>
+
+                        </div>
+
                         <div class="col-6">
                             <div class="quantity-picker">
                                 <p class="fw-bold">Vyberte množstvo</p>
@@ -103,13 +116,24 @@
                             </div>
                         </div>
                     </div> 
+
+                    <div>
+                       
+
+
                     <button type="button" class="btn btn-dark w-100 add-to-cart">Pridať do košíka <img src="..\images\icons\cart.svg" alt="cart icon"/></button> 
                 </div>
             </div>
         </div>
     
         <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
         <script>
+            
+            let index = 0;
+
+
+
             document.querySelectorAll('.nav-tabs .nav-link').forEach(item => {
                 // display tab-pane which ID is equal to href attribute of clicked nav-link
                 item.addEventListener('click', event => {
@@ -131,9 +155,21 @@
                 });  
             });
 
+            function getIndex(item) {
+                return [].indexOf.call(item.parentNode.children, item);
+            };
+
+
+            //changing size
             document.querySelectorAll('.size-picker ul li').forEach(item => {
+               
                 item.addEventListener('click', event => {
+                    index = getIndex(item);
+                    console.log(index);
+                    
                     // remove active class from all list items
+                
+                
                     document.querySelectorAll('.size-picker ul li').forEach(otherItem => {
                         otherItem.classList.remove('active');
                     });
@@ -142,9 +178,11 @@
                 });
             });
 
+
+            //quantity picker
             document.querySelectorAll('.quantity-picker button').forEach(item => {
                 item.addEventListener('click', event => {
-                    // get value of quantity input
+                    // get value of quantity input 
                     let quantity = document.querySelector('#quantity-input').value;
                     // if clicked button is minus and quantity is greater than 1, decrease quantity by 1
                     if (item.id == 'quantity-minus' && quantity > 1) {
@@ -168,29 +206,63 @@
 
             document.querySelector('.add-to-cart').addEventListener('click', event => {
                 // get size and quantity
-                let size = document.querySelector('.size-picker ul li.active').innerHTML;
-                let quantity = document.querySelector('#quantity-input').value;
-                // add item to cart
-                addToCart(size, quantity);
-            });
 
-            function addToCart(size, quantity) {
-                // get cart from local storage
-                let cart = JSON.parse(localStorage.getItem('cart'));
-                // if cart is empty, create new cart
-                if (cart == null) {
-                    cart = [];
+
+                let size = document.querySelector('.size-picker ul li.active')?.innerHTML;
+                if (size == undefined) {
+                    alert('Vyberte veľkosť');
+                    return;
                 }
-                // add new item to cart
-                cart.push({
-                    'id': 1,
-                    'size': size,
-                    'quantity': quantity
+                let quantity = document.querySelector('#quantity-input').value;
+                
+                // add item to cart
+                // addToCart(product_id,size, quantity);
+                console.log(index);
+
+
+             
+                var productIds = []
+                 document.querySelectorAll('.product-id').forEach(item => {
+                    // console.log(item.innerHTML);
+                    productIds.push(item.innerHTML);
                 });
-                // save cart to local storage
-                localStorage.setItem('cart', JSON.stringify(cart));
+
+                console.log("idecka: ",productIds);
+          
+      
+                addToCart(productIds[index], size, quantity);
+            });
+            
+            function addToCart(product_id, size, quantity) {
+                
+                console.log(product_id, size,quantity)
+                 axios.post('/add-to-cart', {
+            // Pass any data you want to send to the server
+            productId: product_id,
+            size: size,
+            quantity: quantity
+            })
+            .then(function(response) {
+            // Handle the response from the server
+            console.log("response.data",response.data);
+            
+            if(response.data.success == true){
+                alert("Produkt bol pridaný do košíka");
+            }
+            else
+            {
+                alert("Produkt sa nepodarilo pridať do košíka");
+            }
+            })
+            .catch(function(error) {
+            // Handle any errors that occurred during the request
+            console.log(error);
+             });
+                
             }
 
+
+            // swiper
             var swiper = new Swiper(".gallery-mobile", {
                 pagination: {
                     el: ".swiper-pagination",
