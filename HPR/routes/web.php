@@ -1,11 +1,9 @@
 <?php
 
-namespace App\Http\Controllers;
-
-
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -24,9 +22,11 @@ Route::get('/', function () {
 
 Route::get('/category/{name}', [CategoryController::class, 'index']);
 
-
-Route::get('/login', function () {
-    return view('login');
-});
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth'])->name('dashboard');
 
 Route::get('/product/{id}', [ProductController::class, 'index']);
+
+require __DIR__.'/auth.php';
+
