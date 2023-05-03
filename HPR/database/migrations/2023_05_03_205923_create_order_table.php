@@ -13,9 +13,18 @@ class CreateOrderTable extends Migration
      */
     public function up()
     {
-        Schema::create('order', function (Blueprint $table) {
+        Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->foreignId('user_id')->nullable()->constrained("users");
+            $table->integer('shipping_id');
+            $table->integer('address_id');
+            $table->string('state');
+            $table->integer('payment_method_id');
+            $table->string('name');
+            $table->string('lastname');
+            $table->string('email');
+            $table->integer('phone_number');
         });
     }
 
@@ -26,6 +35,6 @@ class CreateOrderTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('order');
+        Schema::dropIfExists('orders');
     }
 }

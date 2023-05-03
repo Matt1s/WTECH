@@ -235,12 +235,12 @@
             
             function addToCart(product_id, size, quantity) {
                 
-                console.log(product_id, size,quantity)
-                 axios.post('/add-to-cart', {
+                console.log( product_id,  size, quantity)
+            axios.post('/add-to-cart', {
             // Pass any data you want to send to the server
-            productId: product_id,
-            size: size,
-            quantity: quantity
+            productId: Number(product_id),
+            size: Number(size),
+            quantity: Number(quantity)
             })
             .then(function(response) {
             // Handle the response from the server
