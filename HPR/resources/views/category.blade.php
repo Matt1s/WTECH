@@ -125,6 +125,7 @@
 
                 // Check input[type=checkbox] by finding ? or & Material= in URL, divided by comma
                 var url = window.location.href;
+                url = decodeURIComponent(url);
                 var allMaterials = url.split("material=")[1];
                 if(allMaterials != undefined){
                     var materials = allMaterials.split("&")[0].split(",");
@@ -190,6 +191,7 @@
 
             function buildURL(inputName, inputValue, add){
                 var url = window.location.href;
+                url = decodeURIComponent(url);
                 if(add){
                     if(url.indexOf("?") != -1){
                         var urlSplit = url.split("?");
