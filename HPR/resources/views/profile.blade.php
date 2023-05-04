@@ -9,62 +9,25 @@
     <div class="d-flex flex-column cart-kosik col-xs-12 col-lg-9">
         <h4 class="fw-bold text-uppercase">Kontaktné údaje</h2>
         <div class="input-group">
-            @if ($user['name'] != null)
-                <input type="text" name="fname" id="fname" class="form-control" value="{{$user['name']}}" />
-            @else
-                <input type="text" name="fname" id="fname" class="form-control" placeholder="Meno" />
-            @endif
-            @if ($user['lastname'] != null)
-                <input type="text" name="lname" id="lname" class="form-control" value="{{$user['lastname']}}" />
-            @else
-                <input type="text" name="lname" id="lname" class="form-control" placeholder="Priezvisko" />
-            @endif
+            <input type="text" name="fname" id="fname" class="form-control" placeholder="Meno" value="{{$user?->name ? $user->name : ''}}"/>
+            <input type="text" name="lname" id="lname" class="form-control" placeholder="Priezvisko" value="{{$user?->lastname ? $user->lastname : ''}}"/>
         </div>
         <div class="input-group">
-            @if ($user['phone_number'] != null)
-                <input type="number" name="tel" id="tel" class="form-control" value="{{$user['phone_number']}}" />
-            @else
-                <input type="number" name="tel" id="tel" class="form-control" placeholder="Tel. číslo" />
-            @endif
-            @if ($user['email'] != null)
-                <input type="email" name="email" id="email" class="form-control" value="{{$user['email']}}" />
-            @else
-                <input type="email" name="email" id="email" class="form-control" placeholder="Email" />
-            @endif
+            <input type="number" name="tel" id="tel" class="form-control" placeholder="Tel. číslo" value="{{$user?->phone_number ? $user->phone_number : ''}}" />
+            <input type="email" name="email" id="email" class="form-control" placeholder= "Email" value="{{$user?->email ? $user->email : ''}}" />
         </div>
         <h4 class="fw-bold text-uppercase mt-3">Dodacie údaje</h2>
         <div class="input-group">
-            @if ($address['street'] != null)
-                <input type="text" name="street" id="street" class="form-control" value="{{$address['street']}}" />
-            @else
-                <input type="text" name="street" id="street" class="form-control" placeholder="Ulica" />
-            @endif
-            @if ($address['number'] != null)
-                <input type="text" name="number" id="number" class="form-control" value="{{$address['number']}}" />
-            @else
-                <input type="text" name="number" id="number" class="form-control" placeholder="Číslo" />
-            @endif
+            <input type="text" name="street" id="street" class="form-control" placeholder="Ulica" value="{{$address?->street ? $address->street : ''}}"/>
+            <input type="text" name="number" id="number" class="form-control" placeholder="Číslo" value="{{$address?->number ? $address->number : ''}}"/>
         </div>
         <div class="input-group">
-            @if ($address['town'] != null)
-                <input type="text" name="city" id="city" class="form-control" value="{{$address->town}}" />
-            @else
-                <input type="text" name="city" id="city" class="form-control" placeholder="Mesto" />
-            @endif
-            @if ($address['postcode'] != null)
-                <input type="number" name="psc" id="psc" class="form-control" value="{{$address['postcode']}}" />
-            @else
-                <input type="number" name="psc" id="psc" class="form-control" placeholder="PSČ" />
-            @endif
+            <input type="text" name="city" id="city" class="form-control" placeholder="Mesto" value="{{$address?->town ? $address->town : ''}}"/>
+            <input type="number" name="psc" id="psc" class="form-control" placeholder="PSČ" value="{{$address?->postcode ? $address->postcode : ''}}"/>
         </div>
-        @if ($address['country'] != null)
-            <input type="text" name="country" id="country" class="form-control" value="{{$address['country']}}" />
-        @else
-            <input type="text" name="country" id="country" class="form-control" placeholder="Krajina" />
-        @endif
+            <input type="text" name="country" id="country" class="form-control" placeholder="Krajina" value="{{$address?->country ? $address->country : ''}}"/>
         </div>
 
-            <!-- KONTAKTNE UDAJE -->
             <div class="col-xs-12 col-lg-3 d-flex flex-column justify-content-end gap-1 tablist-profile">
         <button class="btn btn-primary" onclick="save()">Uložiť</button>
         <form method="POST" action="{{ route('logout') }}">

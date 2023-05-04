@@ -1,4 +1,6 @@
 <body>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
 <header>
         <nav class="navbar navbar-expand-lg navbar-dark bg-black">
             <div class="container-fluid">
@@ -56,6 +58,19 @@
             </li>
             </ul>
             <div class="d-flex align-items-center gap-4">
+            <div id="search-form" class="search-form hidden">
+                <input type="text" id="query">
+                <button type="submit" onclick="submitSearch()">Search</button>
+            </div>
+
+
+                <a href='#' onclick="toggleSearch()">
+                    <img 
+                    src="..\images\icons\search.svg" 
+                    alt="search icon" 
+                    class="img-fluid"
+                    />
+                </a>
 
                 @if (auth()->check())
                     @csrf
@@ -87,3 +102,30 @@
         </div>
     </nav>
     </header>
+
+    <style>
+        .search-form {
+            display: none;
+        }
+
+        .search-form.show {
+            display: block;
+        }
+    </style>
+
+    <script>
+        function toggleSearch() {
+            var searchForm = document.getElementById("search-form");
+            searchForm.classList.toggle("show");
+        }
+
+        function submitSearch(){
+            var query = document.getElementById("query").value;
+            if (query.length > 0){
+                window.location.href = "/search/" + query;
+            }
+        }
+
+
+
+    </script>
