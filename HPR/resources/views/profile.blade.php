@@ -3,6 +3,8 @@
 
 <x-header />
 
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
 <div class="m-4 cart-holder">
     <div class="d-flex flex-column cart-kosik col-xs-12 col-lg-9">
         <h4 class="fw-bold text-uppercase">Kontaktné údaje</h2>
@@ -20,9 +22,9 @@
         </div>
         <div class="input-group">
             @if ($user['phone_number'] != null)
-                <input type="tel" name="tel" id="tel" class="form-control" value="{{$user['phone_number']}}" />
+                <input type="number" name="tel" id="tel" class="form-control" value="{{$user['phone_number']}}" />
             @else
-                <input type="tel" name="tel" id="tel" class="form-control" placeholder="Tel. číslo" />
+                <input type="number" name="tel" id="tel" class="form-control" placeholder="Tel. číslo" />
             @endif
             @if ($user['email'] != null)
                 <input type="email" name="email" id="email" class="form-control" value="{{$user['email']}}" />
@@ -50,9 +52,9 @@
                 <input type="text" name="city" id="city" class="form-control" placeholder="Mesto" />
             @endif
             @if ($address['postcode'] != null)
-                <input type="text" name="psc" id="psc" class="form-control" value="{{$address['postcode']}}" />
+                <input type="number" name="psc" id="psc" class="form-control" value="{{$address['postcode']}}" />
             @else
-                <input type="text" name="psc" id="psc" class="form-control" placeholder="PSČ" />
+                <input type="number" name="psc" id="psc" class="form-control" placeholder="PSČ" />
             @endif
         </div>
         @if ($address['country'] != null)
@@ -64,7 +66,7 @@
 
             <!-- KONTAKTNE UDAJE -->
             <div class="col-xs-12 col-lg-3 d-flex flex-column justify-content-end gap-1 tablist-profile">
-        <button class="btn btn-primary">Uložiť</button>
+        <button class="btn btn-primary" onclick="save()">Uložiť</button>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
 
@@ -74,6 +76,35 @@
                 Odhlásiť sa
             </button>
         </form>
+        <script>
+            function save(){
+                name = document.getElementById("fname").value;
+                lastname = document.getElementById("lname").value;
+                phone_number = document.getElementById("tel").value;
+                email = document.getElementById("email").value;
+                street = document.getElementById("street").value;
+                number = document.getElementById("number").value;
+                town = document.getElementById("city").value;
+                postcode = document.getElementById("psc").value;
+                country = document.getElementById("country").value;
+                
+                axios.post('/profile', {
+                    name: name,
+                    lastname: lastname,
+                    phone_number: phone_number,
+                    email: email,
+                    street: street,
+                    number: number,
+                    town: town,
+                    postcode: postcode,
+                    country: country
+                }).then(function (response) {
+                    console.log(response);
+                }).catch(function (error) {
+                    console.log(error);
+                });
+            }
+        </script>
     </div>
 </div>
 

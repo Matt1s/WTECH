@@ -24,6 +24,7 @@ Route::get('/', function () {
 Route::get('/category/{name}', [CategoryController::class, 'index']);
 
 Route::get('/profile', [ProfileController::class, 'getProfile'])->middleware(['auth'])->name('profile');
+Route::post('/profile', [ProfileController::class, 'save'])->middleware(['auth'])->name('profile');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

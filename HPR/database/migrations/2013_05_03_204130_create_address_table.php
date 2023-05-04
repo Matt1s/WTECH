@@ -15,11 +15,11 @@ class CreateAddressTable extends Migration
     {
         Schema::create('addresses', function (Blueprint $table) {
             $table->id();
-            $table->String('country');
-            $table->String('town');
-            $table->String('street');
-            $table->integer('number');
-            $table->String('postcode');
+            $table->String('country')->nullable();
+            $table->String('town')->nullable();
+            $table->String('street')->nullable();
+            $table->integer('number')->nullable();
+            $table->String('postcode')->nullable();
             $table->timestamps();
         });
     }

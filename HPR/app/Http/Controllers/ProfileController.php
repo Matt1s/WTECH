@@ -34,4 +34,42 @@ class ProfileController extends Controller
 
         return view('profile', ['user' => $user, 'address' => $address]);
     }
+
+    public function save(Request $request){
+        $name = $request['name'];
+        $surname = $request['lastname'];
+        $email = $request['email'];
+        $phone_number = $request['phone_number'];
+        $country = $request['country'];
+        $town = $request['town'];
+        $street = $request['street'];
+        $number = $request['number'];
+        $postcode = $request['postcode'];
+
+        $user = User::where('id', auth()->user()->id)->first();
+
+        if ($user->address_id == null) {
+            $address = new Address();
+        } else {
+            $address = Address::where('id', $user->address_id)->first();
+        }
+
+        $address->country = $country;
+        $address->town = $town;
+        $address->street = $street;
+        $address->number = $number;
+        $address->postcode = $postcode;
+        $address->save();
+
+
+        $user->name = $name;
+        $user->lastname = $surname;
+        $user->email = $email;
+        $user->phone_number = $phone_number;
+        $user->address_id = $address->id;
+        $user->save();
+
+
+        return response()->json(['success' => $user]);
+    }
 }
