@@ -12,7 +12,7 @@ class ProductDetails extends Model
         'category_id',
         'brand_id',
         'material_id',
-          'gallery_id',
+        'gallery_id',
     ];
 
     public function category()

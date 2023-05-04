@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProfileController;
 
 
 /*
@@ -21,6 +22,8 @@ Route::get('/', function () {
 });
 
 Route::get('/category/{name}', [CategoryController::class, 'index']);
+
+Route::get('/profile', [ProfileController::class, 'getProfile'])->middleware(['auth'])->name('profile');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

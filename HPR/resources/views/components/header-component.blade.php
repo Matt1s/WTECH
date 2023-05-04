@@ -56,37 +56,25 @@
             </li>
             </ul>
             <div class="d-flex align-items-center gap-4">
-            <div class="mt-3 space-y-1">
+
                 @if (auth()->check())
-                <form method="POST" action="{{ route('logout') }}">
                     @csrf
-
-                    <x-responsive-nav-link :href="route('logout')"
-                            onclick="event.preventDefault();
-                                        this.closest('form').submit();">
-                        {{ __('Log Out') }}
-                    </x-responsive-nav-link>
-                </form>
-                    @else
-                    <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-
-                    <x-responsive-nav-link :href="route('logout')"
-                            onclick="event.preventDefault();
-                                        this.closest('form').submit();">
-                        {{ __('Log In') }}
-                    </x-responsive-nav-link>
-                </form>
-                @endif
-            <!-- <div class="font-medium text-base ">{{ auth()->check() }}</div> -->
-            </div>
-            <a href="{{ route('login') }}">
-                <img
-                src="..\images\icons\user-alt.svg"
-                alt="user icon"
-                class="img-fluid"
-                />
+                    <a href="{{ route('profile') }}">
+                    <img
+                    src="..\images\icons\user-alt.svg"
+                    alt="user icon"
+                    class="img-fluid"
+                    />
+                @else
+                    <a href="{{ route('login') }}">
+                    <img
+                    src="..\images\icons\user-alt.svg"
+                    alt="user icon"
+                    class="img-fluid"
+                    />
             </a>
+                @endif
+
             <a href="./cart.html">
                 <img
                 src="..\images\icons\cart.svg"
