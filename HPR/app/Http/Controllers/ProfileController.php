@@ -10,11 +10,8 @@ class ProfileController extends Controller
 {
     public function getProfile()
     {
-        echo "ProfileController index";
 
         $user = User::where('id', auth()->user()->id)->first();
-
-        echo $user;
 
         if ($user->address_id == null) {
 
@@ -29,8 +26,6 @@ class ProfileController extends Controller
         }
 
         $address = Address::where('id', $user->address_id)->first();
-
-        echo $address;
 
         return view('profile', ['user' => $user, 'address' => $address]);
     }
@@ -61,14 +56,12 @@ class ProfileController extends Controller
         $address->postcode = $postcode;
         $address->save();
 
-
         $user->name = $name;
         $user->lastname = $surname;
         $user->email = $email;
         $user->phone_number = $phone_number;
         $user->address_id = $address->id;
         $user->save();
-
 
         return response()->json(['success' => $user]);
     }
