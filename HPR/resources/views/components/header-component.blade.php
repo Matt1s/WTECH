@@ -121,7 +121,7 @@
 
         function submitSearch(){
             var query = document.getElementById("query").value;
-            if (query.length > 0){
+            if (query.trim().length > 0){
                 window.location.href = "/search/" + query;
             }
         }
