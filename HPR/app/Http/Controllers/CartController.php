@@ -19,38 +19,25 @@ class CartController extends Controller
         $quantity = $request->input('quantity');
         $size = $request->input('size');
 
-      
-        // echo "productId: ";
-        // echo $productId;
-
-        // echo " ";
-        
-        
-        // echo "size: ";
-        // echo $size;
-        
-        // echo " ";
-        
-        // echo "quantity: ";
-        // echo $quantity;
-
         
         // get quantity from product with id = $productId
         $product = Product::where('id', $productId)->first();
 
         $product_details = ProductDetails::where('id', $product->product_details_id)->first();
 
-        // echo " ";
-        // echo "product quantity: ";
-        // echo $product->quantity;
 
         if($product->quantity < $quantity){
             return response()->json(['success' => false, 'message' => 'Not enough products in stock']);
         }
 
-        echo "AHHHHHOOOOJ";
-        //create new order 
-        $order = new Order();
+        $my_orders = Order::where('user_id', 1)->where('state', 1)->get();
+        echo count($my_orders);
+        echo " ";
+        echo $my_orders;
+
+        if(count($my_orders) == 0){
+            //create new order 
+            $order = new Order();
         $order->user_id = 1;
         $order->shipping_id = 1;
         $order->payment_method_id = 1;
@@ -62,32 +49,88 @@ class CartController extends Controller
         $order->email = "email";
         $order->save();
 
+        }else{
+            $order = $my_orders[0];
+        }
+
         
-  
+        //find productid in order products
+        $ordered_products = OrderProduct::where('order_id', $order->id)->where('product_id', $productId)->get();
+        
+        
+        if(count($ordered_products) > 0){
+            //update quantity
+            $ordered_product = $ordered_products[0];
+            $ordered_product->quantity = $ordered_product->quantity + $quantity;
+            $ordered_product->save();
+        }else{
+            //create new ordered_product
+            $ordered_product = new OrderProduct();   
+            $ordered_product->order_id = $order->id;
+            $ordered_product->product_id = $productId;
+            $ordered_product->quantity = $quantity;
+            $ordered_product->save();
+        }
 
-        //create new ordered_product
-        $ordered_product = new OrderProduct();   
-        $ordered_product->order_id = $order->id;
-        $ordered_product->product_id = $productId;
-        $ordered_product->quantity = $quantity;
-        $ordered_product->save();
-        // try {
+   
+        // Return a response (optional)
+        return response()->json(['success' => true, 'message' => 'Item added to cart',]);
+    }
+
+
+    public function getCart()
+    {
+        // echo "getCart";
+
+        $userID = 1;
+
+        $my_orders = Order::where('user_id', $userID)->where('state', 1)->get();
+        $my_orders = $my_orders[0];
+
+        $ordered_products = OrderProduct::where('order_id', $my_orders->id)->get();
+
+        $ordered_products_details = array();
+        $products = array();
+
+        $total_price = 0;
+
+        for ($i=0; $i < count($ordered_products); $i++) { 
+            $product = Product::where('id', $ordered_products[$i]->product_id)->first();
+            $product_details = ProductDetails::where('id', $product->product_details_id)->first();
             
-        // } catch (\Throwable $th) {
-        //     //throw $th;
-        //     echo " ";
-        //     echo "error: ";
-        //     echo $th;
-        // }
+            $total_price = $total_price + $product->price * $ordered_products[$i]->quantity;
 
-     
+            array_push($products, $product);
+            array_push($ordered_products_details, $product_details);
+            echo "PRODUCT and DETAILS:  ";
 
+            echo $product;
+            echo $product_details;
+        }
+
+        echo $ordered_products;
+
+        echo "TOTAL PRICE: ";
+        echo $total_price;
+        
+        $price_not_dph = number_format($total_price * 0.8,2);
+        $dph = number_format($total_price * 0.2,2);
+
+        return view('cart',
+        [
+            'ordered_products_info' => $ordered_products,
+            'products' => $products,
+            'ordered_products_details' => $ordered_products_details,
+            'price_not_dph' => $price_not_dph,
+            'dph' => $dph,
+            'total_price' => $total_price
+
+        ]);
     
         
-        // Return a response (optional)
-        return response()->json(['success' => true, 'message' => 'Item added to cart',
-        // "order" => $order,
-        // "ordered_product" => $ordered_product,
-    ]);
     }
+
+
 }
+
+
