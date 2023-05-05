@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace Database\Seeders;
 
@@ -9,13 +9,14 @@ use App\Models\Brand;
 use App\Models\Material;
 use App\Models\Gallery;
 use Faker\Factory as Faker;
+
 class ProductDetailsSeeder extends Seeder
 {
     public function run()
     {
         $faker = Faker::create();
 
-        for ($i=0; $i < 10; $i++) { 
+        for ($i = 0; $i < 100; $i++) {
             $productDetails = ProductDetails::create([
                 'name' => $faker->unique()->word(),
                 'description' => $faker->paragraph(),
