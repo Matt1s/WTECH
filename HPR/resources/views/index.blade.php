@@ -23,179 +23,51 @@
 
     <div class="swiper featured-products">
         <div class="swiper-wrapper">
-        <div class="swiper-slide product">
-            <img src="./images/products/product.png" alt="Produkt">
-            <a href="#" class="text-decoration-none text-black">
-            <div class="product-description">
-                <h2>
-                OCEĽOVÉ POZLÁTENÉ NÁUŠNICE KRÍŽIK
-                </h2>
-                <p class="price">
-                29,00 €
-                </p>
+        @foreach($products as $product)
+            <div class="swiper-slide product">
+                <img src="./images/products/product.png" alt="Produkt">
+                <a href="/product/{{$product['id']}}" class="text-decoration-none text-black" style="width: 100%">
+                <div class="product-description">
+                    <h2>
+                    {{ $product['name'] }}
+                    </h2>
+                    <p class="price">
+                    {{ $product['price'] }} €
+                    </p>
+                </div>
+                <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
+                </a>
             </div>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-        </div>
-        <div class="swiper-slide product">
-            <img src="./images/products/product.png" alt="Produkt">
-            <a href="#" class="text-decoration-none text-black">
-            <div class="product-description">
-                <h2>
-                OCEĽOVÉ POZLÁTENÉ NÁUŠNICE KRÍŽIK
-                </h2>
-                <p class="price">
-                29,00 €
-                </p>
-            </div>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-        </div>
-        <div class="swiper-slide product">
-            <img src="./images/products/product.png" alt="Produkt">
-            <a href="#" class="text-decoration-none text-black">
-            <div class="product-description">
-                <h2>
-                OCEĽOVÉ POZLÁTENÉ NÁUŠNICE KRÍŽIK
-                </h2>
-                <p class="price">
-                29,00 €
-                </p>
-            </div>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-        </div>
-        <div class="swiper-slide product">
-            <img src="./images/products/product.png" alt="Produkt">
-            <a href="#" class="text-decoration-none text-black">
-            <div class="product-description">
-                <h2>
-                OCEĽOVÉ POZLÁTENÉ NÁUŠNICE KRÍŽIK
-                </h2>
-                <p class="price">
-                29,00 €
-                </p>
-            </div>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-        </div>
-        <div class="swiper-slide product">
-            <img src="./images/products/product.png" alt="Produkt">
-            <a href="#" class="text-decoration-none text-black">
-            <div class="product-description">
-                <h2>
-                OCEĽOVÉ POZLÁTENÉ NÁUŠNICE KRÍŽIK
-                </h2>
-                <p class="price">
-                29,00 €
-                </p>
-            </div>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-        </div>
-        <div class="swiper-slide product">
-            <img src="./images/products/product.png" alt="Produkt">
-            <a href="#" class="text-decoration-none text-black">
-            <div class="product-description">
-                <h2>
-                OCEĽOVÉ POZLÁTENÉ NÁUŠNICE KRÍŽIK
-                </h2>
-                <p class="price">
-                29,00 €
-                </p>
-            </div>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-        </div>
-        <div class="swiper-slide product">
-            <img src="./images/products/product.png" alt="Produkt">
-            <a href="#" class="text-decoration-none text-black">
-            <div class="product-description">
-                <h2>
-                OCEĽOVÉ POZLÁTENÉ NÁUŠNICE KRÍŽIK
-                </h2>
-                <p class="price">
-                29,00 €
-                </p>
-            </div>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-        </div>
+        @endforeach
         </div>
         <div class="swiper-pagination"></div>
     </div>
 
     <div class="d-flex container mt-5 mx-auto flex-column flex-sm-row">
         <div class="col-xs-12 col-sm-6 col-md-6 pe-sm-2 pe-md-4">
-        <h3 class="text-center fw-bold">PRE ŽENY</h3>
+        <h3 class="text-center fw-bold">PRE MUŽOV</h3>
         <!-- grid 2 columns-->
         <div class="d-grid categories">
-            <a href="#" class="text-decoration-none text-black category d-flex">
+            @foreach($categoryMan as $category)
+            <a href="/category/{{$category['id']}}" class="text-decoration-none text-black category d-flex">
             <img src="./images/icons/ring.svg" alt="necklace" class="img-fluid">
-            <h4>PRSTENE</h4>
+            <h4>{{$category->name}}</h4>
             <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
             </a>
-            <a href="#" class="text-decoration-none text-black category d-flex">
-            <img src="./images/icons/ring.svg" alt="necklace" class="img-fluid">
-            <h4>PRSTENE</h4>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-            <a href="#" class="text-decoration-none text-black category d-flex">
-            <img src="./images/icons/ring.svg" alt="necklace" class="img-fluid">
-            <h4>PRSTENE</h4>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-            <a href="#" class="text-decoration-none text-black category d-flex">
-            <img src="./images/icons/ring.svg" alt="necklace" class="img-fluid">
-            <h4>PRSTENE</h4>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-            <a href="#" class="text-decoration-none text-black category d-flex">
-            <img src="./images/icons/ring.svg" alt="necklace" class="img-fluid">
-            <h4>PRSTENE</h4>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-            <a href="#" class="text-decoration-none text-black category d-flex">
-            <img src="./images/icons/ring.svg" alt="necklace" class="img-fluid">
-            <h4>PRSTENE</h4>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
+            @endforeach
         </div>
         </div>  
         <div class="col-xs-12 col-sm-6 col-md-6 ps-sm-2 ps-md-4">
-        <h3 class="text-center fw-bold mt-4 mt-sm-0">PRE MUŽOV</h3>
+        <h3 class="text-center fw-bold mt-4 mt-sm-0">PRE ŽENY</h3>
         <!-- grid 2 columns-->
         <div class="d-grid categories">
-            <a href="#" class="text-decoration-none text-black category d-flex">
-            <img src="./images/icons/ring.svg" alt="necklace" class="img-fluid">
-            <h4>PRSTENE</h4>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-            <a href="#" class="text-decoration-none text-black category d-flex">
-            <img src="./images/icons/ring.svg" alt="necklace" class="img-fluid">
-            <h4>PRSTENE</h4>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-            <a href="#" class="text-decoration-none text-black category d-flex">
-            <img src="./images/icons/ring.svg" alt="necklace" class="img-fluid">
-            <h4>PRSTENE</h4>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-            <a href="#" class="text-decoration-none text-black category d-flex">
-            <img src="./images/icons/ring.svg" alt="necklace" class="img-fluid">
-            <h4>PRSTENE</h4>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-            <a href="#" class="text-decoration-none text-black category d-flex">
-            <img src="./images/icons/ring.svg" alt="necklace" class="img-fluid">
-            <h4>PRSTENE</h4>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
-            <a href="#" class="text-decoration-none text-black category d-flex">
-            <img src="./images/icons/ring.svg" alt="necklace" class="img-fluid">
-            <h4>PRSTENE</h4>
-            <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
-            </a>
+            @foreach($categoryWoman as $category)
+              <a href="/category/{{$category['id']}}" class="text-decoration-none text-black category d-flex">
+              <img src="./images/icons/ring.svg" alt="necklace" class="img-fluid">
+              <h4>{{$category->name}}</h4>
+              <img src="./images/icons/chevron-right.svg" alt="arrow right" class="img-fluid">
+              </a>
+            @endforeach
         </div>
         </div>  
     </div>

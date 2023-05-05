@@ -101,6 +101,7 @@
         <button
           class="d-flex text-uppercase btn btn-dark justify-content-between align-items-center cart-summary-button"
           type="submit"
+          onClick = "window.location.href = '{{ route('checkout') }}'"
         >
           kontaktné údaje
           <img

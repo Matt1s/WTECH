@@ -90,7 +90,7 @@
             </a>
                 @endif
 
-            <a href="./cart.html">
+            <a href="/cart">
                 <img
                 src="..\images\icons\cart.svg"
                 alt="cart icon"
