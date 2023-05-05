@@ -3,4 +3,4 @@
     <main>
         @yield('content')
     </main>
-@include('footer')
+<x-footer />

@@ -47,7 +47,6 @@ class CategoryController extends Controller
         }
 
         for ($i = 0; $i < count($product_details_ids); $i++) {
-
             $product = Product::where('product_details_id', $product_details_ids[$i])->first();
 
             if ($product == null) {
@@ -162,6 +161,57 @@ class CategoryController extends Controller
         ]);
 
 
+    }
+
+    public function search(Request $request)
+    {
+
+        $product_details_by_name = ProductDetails::where('name', 'ILIKE', '%' . $request['query'] . '%')->get();
+
+        $product_details_by_description = ProductDetails::where('description', 'ILIKE', '%' . $request['query'] . '%')->get();
+
+        $product_details = array();
+
+        for ($i = 0; $i < count($product_details_by_name); $i++) {
+            array_push($product_details, $product_details_by_name[$i]);
+        }
+
+        for ($i = 0; $i < count($product_details_by_description); $i++) {
+            if (in_array($product_details_by_description[$i], $product_details))
+                continue;
+            array_push($product_details, $product_details_by_description[$i]);
+        }
+
+        echo count($product_details);
+
+        $products = array();
+
+        for ($i = 0; $i < count($product_details); $i++) {
+            $product = Product::where('product_details_id', $product_details[$i]->id)->first();
+            if ($product == null)
+                continue;
+            array_push($products, $product);
+        }
+
+        echo count($products);
+
+        $products_display_ready = array();
+
+        for ($i = 0; $i < count($products); $i++) {
+            $product_details = ProductDetails::where('id', $products[$i]->product_details_id)->first();
+            $product = array(
+                'id' => $products[$i]->product_details_id,
+                'name' => $product_details->name,
+                'description' => $product_details->description,
+                'price' => $products[$i]->price,
+                'image' => $products[$i]->gallery_id,
+            );
+            array_push($products_display_ready, $product);
+        }
+
+        return view('category', [
+            'products' => $products_display_ready,
+        ]);
     }
 }
 

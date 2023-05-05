@@ -37,11 +37,6 @@
                 <img src="./images/icons/chevron-right-figma.svg" alt="arrow right" class="img-fluid" />
                 </button>
 
-                @if (Route::has('password.request'))
-                    <a class="link-dark" href="{{ route('password.request') }}">
-                        {{ __('Forgot your password?') }}
-                    </a>
-                @endif
             </div>
 
             <small class="d-flex justify-content-center mt-2 text-center">
