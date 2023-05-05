@@ -41,6 +41,11 @@ Route::get('/cart', [CartController::class, "getCart"]);
 Route::post('/add-to-cart', [CartController::class, 'addToCart']);
 
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
+Route::post('/checkout', [CheckoutController::class, 'save'])->name('finish_checkout');
+
+Route::get('/thankyou', function () {
+    return view('thankyou');
+})->name('thankyou');
 
 Route::get('/admin', [AdminDashboardController::class, 'index'])->middleware(['auth'])->name('admin');
 

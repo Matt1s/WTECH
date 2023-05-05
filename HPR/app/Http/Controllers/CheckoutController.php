@@ -73,9 +73,11 @@ class CheckoutController extends Controller
             'shippings' => $shippings,
             'payments' => $payments,
 
-        ]    
-        
-    );
+        ]);
+    }
+
+    public function save(){
+        return redirect('/thankyou');
     }
 
 
