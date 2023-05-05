@@ -4,58 +4,67 @@
     <link rel="stylesheet" href="{{ asset('css/cart.css') }}">
     <x-header/>
 
-    <div class="m-4 cart-holder">
+    <form method="POST" action="{{route('finish_checkout')}}" class="m-4 cart-holder">
+        @csrf
       <!-- KONTAKTNE UDAJE -->
       <div class="d-flex flex-column cart-kosik col-xs-12 col-lg-9">
         <h4 class="fw-bold text-uppercase">Kontaktné údaje</h2>
         <div class="input-group">
-            <input type="text" name="fname" id="fname" class="form-control" placeholder="Meno" value="{{$user?->name ? $user->name :  ''}}"/>
-            <input type="text" name="lname" id="lname" class="form-control" placeholder="Priezvisko" value="{{$user?->lastname ? $user->lastname :  ''}}" />
+            <input type="text" name="fname" id="fname" class="form-control" placeholder="Meno" value="{{$user?->name ? $user->name :  ''}}" required/>
+            <input type="text" name="lname" id="lname" class="form-control" placeholder="Priezvisko" value="{{$user?->lastname ? $user->lastname :  ''}}" required/>
         </div>
         <div class="input-group">
-            <input type="tel" name="tel" id="tel" class="form-control" placeholder="Tel. číslo" value="{{$user?->phone_number ? $user->phone_number :  ''}}" />
-            <input type="email" name="email" id="email" class="form-control" placeholder="Emailová adresa" value="{{$user?->email ? $user->email :  ''}}" />
+            <input type="number" name="tel" id="tel" class="form-control" placeholder="Tel. číslo" value="{{$user?->phone_number ? $user->phone_number :  ''}}" required/>
+            <input type="email" name="email" id="email" class="form-control" placeholder="Emailová adresa" value="{{$user?->email ? $user->email :  ''}}" required/>
         </div>
         <h4 class="fw-bold text-uppercase mt-3">Dodacie údaje</h2>
         <div class="input-group">
-            <input type="text" name="street" id="street" class="form-control" placeholder="Ulica" value="{{$address?->street ? $address->street :  ''}}" />
-            <input type="text" name="number" id="number" class="form-control" placeholder="Číslo" value="{{$address?->number ? $address->number :  ''}}" />
+            <input type="text" name="street" id="street" class="form-control" placeholder="Ulica" value="{{$address?->street ? $address->street :  ''}}" required/>
+            <input type="number" name="number" id="number" class="form-control" placeholder="Číslo" value="{{$address?->number ? $address->number :  ''}}" required/>
         </div>
         <div class="input-group">
-            <input type="text" name="city" id="city" class="form-control" placeholder="Mesto" value="{{$address?->town ? $address->town :  ''}}" />
-            <input type="text" name="psc" id="psc" class="form-control" placeholder="PSČ" value="{{$address?->postcode ? $address->postcode :  ''}}" />
+            <input type="text" name="city" id="city" class="form-control" placeholder="Mesto" value="{{$address?->town ? $address->town :  ''}}" required/>
+            <input type="number" name="psc" id="psc" class="form-control" placeholder="PSČ" value="{{$address?->postcode ? $address->postcode :  ''}}" required/>
         </div>
-        <input type="text" name="country" id="country" class="form-control" placeholder="Krajina" value="{{$address?->country ? $address->country :  ''}}" />
+        <input type="text" name="country" id="country" class="form-control" placeholder="Krajina" value="{{$address?->country ? $address->country :  ''}}" required/>
       </div>
       <div class="d-flex flex-column cart-summary-holder-with-shipping">
         <div class="cart-summary-holder">
             <h5 class="fw-bold text-uppercase">Spôsob dopravy</h2>
             <div class="cart-summary">
-                @foreach($shippings as $shipping)
+                @for($i = 0; $i < count($shippings); $i++)
                     <div
                     class="d-flex justify-content-between align-items-center cart-summary-price"
                     >
-                    <input type="radio" name="shipping" id="courier" />
-                    <label for="shipping">{{$shipping->name}}</label>
-                    <small class="text-muted">{{$shipping->price}}€</small>
+                    @if ($i == 0)
+                        <input type="radio" name="shipping" id="courier" checked/>
+                    @else
+                        <input type="radio" name="shipping" id="courier" />
+                    @endif
+                    <label for="shipping">{{$shippings[$i]->name}}</label>
+                    <small class="text-muted">{{$shippings[$i]->price}}€</small>
                     </div>
                     <hr />
-                @endforeach
+                @endfor
             </div>
         </div>      
         <div class="cart-summary-holder">
             <h5 class="fw-bold text-uppercase">Spôsob platby</h2>
             <div class="cart-summary">
-                @foreach($payments as $payment)
+            @for ($i = 0; $i < count($payments); $i++)
                 <div
                 class="d-flex justify-content-between align-items-center cart-summary-price"
             >
+                @if ($i == 0)
+                    <input type="radio" name="payment" id="card" checked/>
+                @else
                 <input type="radio" name="payment" id="card" />
-                <label for="shipping">{{$payment->name}}</label>
-                <small class="text-muted">+{{$payment->price}}€</small>
+                @endif
+                <label for="shipping">{{$payments[$i]->name}}</label>
+                <small class="text-muted">+{{$payments[$i]->price}}€</small>
             </div>
             <hr />
-                @endforeach
+                @endfor
             </div>
         </div>   
         <div class="cart-summary-holder">
@@ -91,7 +100,7 @@
             </button>
         </div>
       </div>   
-    </div>
+</form>
 
 @endsection
 
