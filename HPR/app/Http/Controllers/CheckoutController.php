@@ -9,6 +9,9 @@ use App\Models\ProductDetails;
 use App\Models\OrderProduct;
 use App\Models\Order;
 use App\Models\User;
+use App\Models\Address;
+use App\Models\Payment;
+use App\Models\Shipping;
 
 
 class CheckoutController extends Controller
@@ -47,6 +50,17 @@ class CheckoutController extends Controller
         $dph = number_format($total_price * 0.2,2);
 
 
+        if ($user->address_id == null){
+            $address = null;
+        }
+        else{
+            $address = Address::where('id', $user->address_id)->first();
+        }
+
+        echo $address;
+
+        $shippings = Shipping::all();
+        $payments = Payment::all();
 
 
         return view('checkout',
@@ -54,7 +68,10 @@ class CheckoutController extends Controller
             'user' => $user,
             'price_not_dph' => $price_not_dph,
             'dph' => $dph,
-            'total_price' => $total_price
+            'total_price' => $total_price,
+            'address' => $address,
+            'shippings' => $shippings,
+            'payments' => $payments,
 
         ]    
         
