@@ -8,6 +8,8 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminCategoryController;
+use App\Http\Controllers\AdminMaterialController;
+use App\Http\Controllers\AdminBrandController;
 
 /*
 |--------------------------------------------------------------------------
@@ -47,9 +49,17 @@ Route::get('/checkout', [CheckoutController::class, 'index']);
 Route::get('/admin', [AdminDashboardController::class, 'index'])->middleware(['auth'])->name('admin');
 
 Route::get('/admin/categories', [AdminCategoryController::class, 'getCategories'])->middleware(['auth']);
-
 Route::get('/admin/category/{id}/delete', [AdminCategoryController::class, 'delete'])->middleware(['auth']);
-
 Route::post('/admin/category/add', [AdminCategoryController::class, 'add'])->middleware(['auth']);
+
+Route::get('/admin/materials', [AdminMaterialController::class, 'getMaterials'])->middleware(['auth']);
+Route::get('/admin/material/{id}/delete', [AdminMaterialController::class, 'delete'])->middleware(['auth']);
+Route::post('/admin/material/add', [AdminMaterialController::class, 'add'])->middleware(['auth']);
+
+Route::get('/admin/brands', [AdminBrandController::class, 'getBrands'])->middleware(['auth']);
+Route::get('/admin/brand/{id}/delete', [AdminBrandController::class, 'delete'])->middleware(['auth']);
+Route::post('/admin/brand/add', [AdminBrandController::class, 'add'])->middleware(['auth']);
+
+
 
 require __DIR__ . '/auth.php';
