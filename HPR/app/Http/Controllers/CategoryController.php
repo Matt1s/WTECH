@@ -27,8 +27,9 @@ class CategoryController extends Controller
 
         for ($i = 0; $i < count($product_details); $i++) {
             array_push($product_details_ids, $product_details[$i]->id);
-            // echo $product_details[$i]->id;
+            echo $product_details[$i]->name . ', ';
         }
+        echo "<br>ALL PRODUCTS: " . count($product_details) . "<br>";
 
 
 
@@ -38,6 +39,13 @@ class CategoryController extends Controller
 
         // from product get first product of each product_details_id
         $products = array();
+
+        if (isset($_GET['page'])) {
+            $page = $_GET['page'];
+        } else {
+            $page = 1;
+        }
+
         for ($i = 0; $i < count($product_details_ids); $i++) {
             $product = Product::where('product_details_id', $product_details_ids[$i])->first();
 
@@ -47,8 +55,12 @@ class CategoryController extends Controller
 
 
             array_push($products, $product);
-            echo $product;
+            //echo $product;
         }
+
+        $per_page = 8;
+
+        $products = Product::whereIn('product_details_id', $product_details_ids)->paginate($per_page, ['*'], 'page', $page);
 
         // sort products by price
         if (isset($_GET['order'])) {
@@ -96,6 +108,7 @@ class CategoryController extends Controller
         // TODO: Merge this with the code above, where category is being selected
         $products_display_ready = array();
 
+
         for ($i = 0; $i < count($products); $i++) {
             $product_details = ProductDetails::where('id', $products[$i]->product_details_id)->first();
             $product = array(
@@ -128,9 +141,11 @@ class CategoryController extends Controller
         $min_size = Product::whereIn('product_details_id', $product_details_ids)->min('size');
         $max_size = Product::whereIn('product_details_id', $product_details_ids)->max('size');
 
-
+        echo "<br>";
         echo $min_size;
+        echo "<br>";
         echo $max_size;
+        echo "<br>";
 
         return view('category', [
             'category' => $category,
@@ -141,6 +156,8 @@ class CategoryController extends Controller
             'brands' => $brands,
             'min_size' => $min_size,
             'max_size' => $max_size,
+            'pages' => ceil(count($product_details_ids) / $per_page),
+            'page' => $page,
         ]);
 
 
