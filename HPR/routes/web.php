@@ -10,6 +10,7 @@ use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminCategoryController;
 use App\Http\Controllers\AdminMaterialController;
 use App\Http\Controllers\AdminBrandController;
+use App\Http\Controllers\IndexController;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,9 +23,7 @@ use App\Http\Controllers\AdminBrandController;
 |
 */
 
-Route::get('/', function () {
-    return view('index');
-});
+Route::get('/', [IndexController::class, "index"]);
 
 Route::get('/category/{name}', [CategoryController::class, 'index']);
 Route::get('/search/{query}', [CategoryController::class, 'search']);
@@ -36,15 +35,12 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth'])->name('dashboard');
 
-
-
-
 Route::get('/product/{product_details_id}', [ProductController::class, 'index']);
 
 Route::get('/cart', [CartController::class, "getCart"]);
 Route::post('/add-to-cart', [CartController::class, 'addToCart']);
 
-Route::get('/checkout', [CheckoutController::class, 'index']);
+Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
 
 Route::get('/admin', [AdminDashboardController::class, 'index'])->middleware(['auth'])->name('admin');
 
