@@ -19,6 +19,7 @@ use Database\Seeders\MaterialSeeder;
 use Database\Seeders\GallerySeeder;
 use Database\Seeders\ProductDetailsSeeder;
 use Database\Seeders\ProductSeeder;
+use Database\Seeders\AddressSeeder;
 
 
 class DatabaseSeeder extends Seeder
@@ -38,6 +39,7 @@ class DatabaseSeeder extends Seeder
             GallerySeeder::class,
             ProductDetailsSeeder::class,
             ProductSeeder::class,
+            AddressSeeder::class,
         ]);
     }
 }

@@ -1,7 +1,7 @@
 <body>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-
 <header>
+    <h1 style='color: white'><?php echo phpversion(); ?></h1>
         <nav class="navbar navbar-expand-lg navbar-dark bg-black">
             <div class="container-fluid">
             <a class="navbar-brand" href="/">
@@ -90,7 +90,7 @@
             </a>
                 @endif
 
-            <a href="./cart.html">
+            <a href="/cart">
                 <img
                 src="..\images\icons\cart.svg"
                 alt="cart icon"
