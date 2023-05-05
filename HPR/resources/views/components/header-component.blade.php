@@ -1,8 +1,10 @@
 <body>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
 <header>
         <nav class="navbar navbar-expand-lg navbar-dark bg-black">
             <div class="container-fluid">
-            <a class="navbar-brand" href="../">
+            <a class="navbar-brand" href="/">
                 <img src="../images/logo.png" alt="logo" class="img-fluid" />
             </a>
             <button
@@ -31,7 +33,7 @@
                 </a>
                 <ul class="dropdown-menu" aria-labelledby="for-men">
                     @foreach($categoryMan as $category)
-                        <li><a class="dropdown-item" href="#">{{ $category['name'] }}</a></li>
+                        <li><a class="dropdown-item" href="/category/{{$category['id']}}">{{ $category['name'] }}</a></li>
                     @endforeach
                 </ul>
             </li>
@@ -50,20 +52,45 @@
                 </a>
                 <ul class="dropdown-menu" aria-labelledby="for-women">
                     @foreach($categoryWoman as $category)
-                        <li><a class="dropdown-item" href="#">{{ $category['name'] }}</a></li>
+                        <li><a class="dropdown-item" href="/category/{{$category['id']}}">{{ $category['name'] }}</a></li>
                     @endforeach
                 </ul>
             </li>
             </ul>
             <div class="d-flex align-items-center gap-4">
-            <a href="./login.html">
-                <img
-                src="..\images\icons\user-alt.svg"
-                alt="user icon"
-                class="img-fluid"
-                />
+            <div id="search-form" class="search-form hidden">
+                <input type="text" id="query">
+                <button type="submit" onclick="submitSearch()">Search</button>
+            </div>
+
+
+                <a href='#' onclick="toggleSearch()">
+                    <img 
+                    src="..\images\icons\search.svg" 
+                    alt="search icon" 
+                    class="img-fluid"
+                    />
+                </a>
+
+                @if (auth()->check())
+                    @csrf
+                    <a href="{{ route('profile') }}">
+                    <img
+                    src="..\images\icons\user-alt.svg"
+                    alt="user icon"
+                    class="img-fluid"
+                    />
+                @else
+                    <a href="{{ route('login') }}">
+                    <img
+                    src="..\images\icons\user-alt.svg"
+                    alt="user icon"
+                    class="img-fluid"
+                    />
             </a>
-            <a href="../cart">
+                @endif
+
+            <a href="./cart.html">
                 <img
                 src="..\images\icons\cart.svg"
                 alt="cart icon"
@@ -75,3 +102,30 @@
         </div>
     </nav>
     </header>
+
+    <style>
+        .search-form {
+            display: none;
+        }
+
+        .search-form.show {
+            display: block;
+        }
+    </style>
+
+    <script>
+        function toggleSearch() {
+            var searchForm = document.getElementById("search-form");
+            searchForm.classList.toggle("show");
+        }
+
+        function submitSearch(){
+            var query = document.getElementById("query").value;
+            if (query.trim().length > 0){
+                window.location.href = "/search/" + query;
+            }
+        }
+
+
+
+    </script>

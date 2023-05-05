@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 
@@ -22,6 +23,10 @@ Route::get('/', function () {
 });
 
 Route::get('/category/{name}', [CategoryController::class, 'index']);
+Route::get('/search/{query}', [CategoryController::class, 'search']);
+
+Route::get('/profile', [ProfileController::class, 'getProfile'])->middleware(['auth'])->name('profile');
+Route::post('/profile', [ProfileController::class, 'save'])->middleware(['auth'])->name('profile');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -32,10 +37,9 @@ Route::get('/dashboard', function () {
 
 Route::get('/product/{product_details_id}', [ProductController::class, 'index']);
 
-Route::get('/cart', [CartController::class , "getCart"]);
+Route::get('/cart', [CartController::class, "getCart"]);
 Route::post('/add-to-cart', [CartController::class, 'addToCart']);
 
 Route::get('/checkout', [CheckoutController::class, 'index']);
 
-require __DIR__.'/auth.php';
-
+require __DIR__ . '/auth.php';

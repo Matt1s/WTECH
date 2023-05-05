@@ -21,4 +21,3 @@ class BrandSeeder extends Seeder
         Brand::insert($brands);
     }
 }
-?>
