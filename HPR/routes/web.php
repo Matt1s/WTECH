@@ -13,6 +13,7 @@ use App\Http\Controllers\AdminBrandController;
 use App\Http\Controllers\AdminShippingController;
 use App\Http\Controllers\AdminPaymentController;
 use App\Http\Controllers\IndexController;
+use App\Http\Controllers\AdminProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -70,6 +71,12 @@ Route::post('/admin/shipping/add', [AdminShippingController::class, 'add'])->mid
 Route::get('/admin/payments', [AdminPaymentController::class, 'getPayments'])->middleware(['auth']);
 Route::get('/admin/payment/{id}/delete', [AdminPaymentController::class, 'delete'])->middleware(['auth']);
 Route::post('/admin/payment/add', [AdminPaymentController::class, 'add'])->middleware(['auth']);
+
+Route::get('/admin/products', [AdminProductController::class, 'getProducts'])->middleware(['auth']);
+Route::get('/admin/product/{id}/delete', [AdminProductController::class, 'delete'])->middleware(['auth']);
+Route::post('/admin/product/add', [AdminProductController::class, 'add'])->middleware(['auth']);
+
+
 
 
 
