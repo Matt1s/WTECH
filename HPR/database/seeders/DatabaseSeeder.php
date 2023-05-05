@@ -22,7 +22,7 @@ use Database\Seeders\ProductSeeder;
 use Database\Seeders\AddressSeeder;
 use Database\Seeders\PaymentSeeder;
 use Database\Seeders\ShippingSeeder;
-use Database\Seeders\AddressSeeder;
+use Database\Seeders\UserSeeder;
 
 
 class DatabaseSeeder extends Seeder
@@ -45,6 +45,7 @@ class DatabaseSeeder extends Seeder
             AddressSeeder::class,
             PaymentSeeder::class,
             ShippingSeeder::class,
+            UserSeeder::class
         ]);
     }
 }

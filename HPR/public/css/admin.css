@@ -1,0 +1,86 @@
+body {
+    background-color: #f5f5f5;
+    display: flex;
+}
+
+.sidemenu {
+    background-color: #343a40;
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidemenu .logo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+main {
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.sidemenu ul {
+    list-style: none;
+    padding: 0;
+    height: 100%;
+}
+
+.sidemenu ul li {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+.sidemenu ul li a {
+    color: white;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.sidemenu ul li a i {
+    margin-right: 1rem;
+    width: 20px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+}
+
+table {
+    width: 400px;
+    border: 1px solid #ccc;
+}
+
+tr {
+    border: 1px solid #ccc;
+}
+
+tr.child td:nth-child(1) {
+    padding-left: 2rem;
+}
+
+tr:nth-child(odd) {
+    background-color: white;
+}
+
+td {
+    border: 1px solid #ccc;
+    padding: 5px;
+}
+
+.dashboard-holder {
+    display: flex;
+    width: 100%;
+}
+
+.dashboard-holder>* {
+    margin: 0 10px;
+    padding: 10px;
+    flex: 1;
+    width: 100%;
+}
