@@ -9,29 +9,35 @@ use App\Models\ProductDetails;
 
 class ProductController extends Controller
 {
-    public function index($id)
+    public function index($product_details_id)
     // public function index()
     {
         echo "produkty gotowe do wyswietlenia: ";
-        echo $id;
+        echo $product_details_id;
+        echo " ";
+   
         
         // get description from product_details with id = $id
-        $product_details = ProductDetails::where('id', $id)->first();
-
-        //get description 
         
-    
-        
+         // get description from product_details with id = $id
+        $product_details = ProductDetails::where('id', $product_details_id)->first();
 
+
+        
         //get all products with product_details_id = $id
-        $products = Product::where('product_details_id', $id)->get();
+        $products = Product::where('product_details_id', $product_details_id)->get();
 
-        echo "produkty: ";
-        echo $products;
+        $prices = array();
+        $sizes = array();
+        $quantities = array();
+        $states = array();
 
-        $product_display = array();
+        $products_display = array();
+
 
         for ($i=0; $i < count($products); $i++) { 
+
+
             $product = array(
                 'id' => $products[$i]->id,
                 'price' => $products[$i]->price,
@@ -39,17 +45,28 @@ class ProductController extends Controller
                 'quantity' => $products[$i]->quantity,
                 'state' => $products[$i]->state,
             );
-            array_push($product_display, $product);
+
+            array_push($products_display, $product);
+
+            // array_push($prices, $products[$i]->price);
+            // array_push($sizes, $products[$i]->size);
+            // array_push($quantities, $products[$i]->quantity);
+            // array_push($states, $products[$i]->state);
         }
 
-
-
-        return view('product',[
+        return view('product',
+        [
             'product_details' => $product_details,
-            'products' => $product_display,
+            'products' => $products_display,
+            // 'prices' => $prices,
+            // 'sizes' => $sizes,
+            // 'quantities' => $quantities,
+            // 'states' => $states,
+            
         ]);
-
     }
+
+    
 }
 
 ?>

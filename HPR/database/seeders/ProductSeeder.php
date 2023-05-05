@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace Database\Seeders;
 
@@ -14,7 +14,7 @@ class ProductSeeder extends Seeder
     {
         $faker = Faker::create();
 
-        for ($i=0; $i < 5; $i++) { 
+        for ($i = 0; $i < 100; $i++) {
             $product = Product::create([
                 'price' => $faker->randomFloat(2, 10, 100),
                 'product_details_id' => ProductDetails::inRandomOrder()->first()->id,
