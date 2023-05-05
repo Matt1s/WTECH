@@ -22,7 +22,6 @@ use Database\Seeders\ProductSeeder;
 use Database\Seeders\AddressSeeder;
 use Database\Seeders\PaymentSeeder;
 use Database\Seeders\ShippingSeeder;
-use Database\Seeders\AddressSeeder;
 use Database\Seeders\UserSeeder;
 
 
