@@ -96,6 +96,11 @@
                 class="img-fluid"
                 />
             </a>
+            @if (auth()->check() && auth()->user()->role == 1)
+                <a href="/admin" class="btn btn-primary">
+                    Admin
+                </a>
+            @endif
             </div>
         </div>
         </div>
