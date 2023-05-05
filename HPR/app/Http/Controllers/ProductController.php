@@ -25,7 +25,7 @@ class ProductController extends Controller
 
         
         //get all products with product_details_id = $id
-        $products = Product::where('product_details_id', $product_details_id)->get();
+        $products = Product::where('product_details_id', $product_details_id)->orderBy('size')->get();
 
         $prices = array();
         $sizes = array();
