@@ -67,7 +67,7 @@ Route::get('/admin/shippings', [AdminShippingController::class, 'getShippings'])
 Route::get('/admin/shipping/{id}/delete', [AdminShippingController::class, 'delete'])->middleware(['auth']);
 Route::post('/admin/shipping/add', [AdminShippingController::class, 'add'])->middleware(['auth']);
 
-Route::get('/admin/payments', [AdminPaymentController::class, 'getPayment'])->middleware(['auth']);
+Route::get('/admin/payments', [AdminPaymentController::class, 'getPayments'])->middleware(['auth']);
 Route::get('/admin/payment/{id}/delete', [AdminPaymentController::class, 'delete'])->middleware(['auth']);
 Route::post('/admin/payment/add', [AdminPaymentController::class, 'add'])->middleware(['auth']);
 

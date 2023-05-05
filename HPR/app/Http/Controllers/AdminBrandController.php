@@ -15,7 +15,7 @@ class AdminBrandController extends Controller
         $brands = Brand::all();
 
         
-        return view('adminbrands', ['brands' => $brands]);
+        return view('admin-brands', ['brands' => $brands]);
     }
 
     public function delete($id)
