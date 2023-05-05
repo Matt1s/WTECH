@@ -2,7 +2,7 @@
 <header>
         <nav class="navbar navbar-expand-lg navbar-dark bg-black">
             <div class="container-fluid">
-            <a class="navbar-brand" href="#">
+            <a class="navbar-brand" href="../">
                 <img src="../images/logo.png" alt="logo" class="img-fluid" />
             </a>
             <button
@@ -63,7 +63,7 @@
                 class="img-fluid"
                 />
             </a>
-            <a href="./cart.html">
+            <a href="../cart">
                 <img
                 src="..\images\icons\cart.svg"
                 alt="cart icon"
