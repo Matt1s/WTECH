@@ -89,12 +89,7 @@
                 <button class="btn-show-filter btn btn-dark">Zobraziť filter</button>
                 <!-- pagination -->
                 <div class="pagination">
-                    <a href="#"><img src="..\images\icons\chevron-right.svg" alt="arrow left" class="img-fluid" style="transform:rotate(180deg)"></a>
-                    <a href="#" class="active">1</a>
-                    <a href="#">2</a>
-                    <a href="#">...</a>
-                    <a href="#">5</a>
-                    <a href="#"><img src="..\images\icons\chevron-right.svg" alt="arrow right" class="img-fluid"></a>
+
                 </div>
             </div>
         </div>
@@ -121,6 +116,40 @@
             }
 
             window.onload = function(){
+
+                // pagination 
+                var pages = {{ $pages }};
+                console.log("pages:" + pages);
+
+                // get page number from URL
+                var url = window.location.href;
+                url = decodeURIComponent(url);
+                var pageActive = url.split("page=")[1];
+                if(pageActive != undefined){
+                    pageActive = pageActive.split("&")[0];
+                    console.log("page:" + pageActive);
+                } else {
+                    pageActive = 1;
+                }
+
+                for(var i = 1; i <= pages; i++){
+                    if(i == pageActive){
+                        var pagination = document.querySelector(".pagination");
+                        var a = document.createElement("a");
+                        a.href = "#";
+                        a.classList.add("active");
+                        a.innerHTML = i;
+                        pagination.appendChild(a);
+                    } else {
+                        var pagination = document.querySelector(".pagination");
+                        var a = document.createElement("a");
+                        a.href = buildURL("page", i, true)
+                        a.innerHTML = i;
+                        pagination.appendChild(a);
+                    }
+                }
+
+
 
                 // Check input[type=checkbox] by finding ? or & Material= in URL, divided by comma
                 var url = window.location.href;
@@ -208,6 +237,25 @@
                             urlParams[0] = inputValue;
                         }
                         return urlSplit[0] + "order=" + urlParams[0];
+                    }
+                }
+                if(inputName == 'page'){
+                    if(url.indexOf("page=") == -1){
+                        if(url.indexOf("?") == -1){
+                            return url + "?page=" + inputValue;
+                        } else {
+                            return url + "&page=" + inputValue;
+                        }
+                    } else {
+                        // replace old value with new one
+                        var urlSplit = url.split("page=");
+                        var urlParams = urlSplit[1].split("&");
+                        if(urlParams[1] != undefined){
+                            urlParams[0] = inputValue +'&'+ urlParams[1];
+                        } else {
+                            urlParams[0] = inputValue;
+                        }
+                        return urlSplit[0] + "page=" + urlParams[0];
                     }
                 }
                 if(add){

@@ -1,6 +1,6 @@
 <body>
 <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-black">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black">
             <div class="container-fluid">
             <a class="navbar-brand" href="#">
                 <img src="../images/logo.png" alt="logo" class="img-fluid" />
