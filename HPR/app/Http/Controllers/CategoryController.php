@@ -27,9 +27,8 @@ class CategoryController extends Controller
 
         for ($i = 0; $i < count($product_details); $i++) {
             array_push($product_details_ids, $product_details[$i]->id);
-            echo $product_details[$i]->name . ', ';
         }
-        echo "<br>ALL PRODUCTS: " . count($product_details) . "<br>";
+        // echo "<br>ALL PRODUCTS: " . count($product_details) . "<br>";
 
 
 
@@ -89,11 +88,12 @@ class CategoryController extends Controller
                 array_push($material_ids, $material->id);
             }
 
-            print_r($material_ids);
+            // print_r($material_ids);
+            $product_details_ids = array();
 
             // find product_details_id by material_id
             for ($i = 0; $i < count($material_ids); $i++) {
-                $product_details = ProductDetails::where('material_id', $material_ids[$i])->get();
+                $product_details = ProductDetails::where('material_id', $material_ids[$i])->where('category_id', $category->id)->get();
                 for ($j = 0; $j < count($product_details); $j++) {
                     array_push($product_details_ids, $product_details[$j]->id);
                 }
@@ -123,15 +123,15 @@ class CategoryController extends Controller
 
         // Get minimum price from products, that matches the category_id in table product_details
         $min_price = Product::whereIn('product_details_id', $product_details_ids)->min('price');
-        echo "Min price: " . $min_price;
+        // echo "Min price: " . $min_price;
 
         $max_price = Product::whereIn('product_details_id', $product_details_ids)->max('price');
-        echo "Max price: " . $max_price;
+        // echo "Max price: " . $max_price;
 
         // Find all Material, select only name, unique
         $materials = Material::all()->pluck('name')->unique();
 
-        echo $materials;
+        // echo $materials;
 
         // Find all Brands, select only name
         $brands = Brand::all()->pluck('name')->unique();
@@ -141,11 +141,11 @@ class CategoryController extends Controller
         $min_size = Product::whereIn('product_details_id', $product_details_ids)->min('size');
         $max_size = Product::whereIn('product_details_id', $product_details_ids)->max('size');
 
-        echo "<br>";
-        echo $min_size;
-        echo "<br>";
-        echo $max_size;
-        echo "<br>";
+        // echo "<br>";
+        // echo $min_size;
+        // echo "<br>";
+        // echo $max_size;
+        // echo "<br>";
 
         return view('category', [
             'category' => $category,
