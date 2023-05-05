@@ -30,7 +30,7 @@ class CheckoutController extends Controller
         echo $user;
 
        
-        $my_orders = Order::where('user_id', $user_id)->where('state', 1)->get();
+        $my_orders = Order::where('user_id', $user_id)->where('state', 0)->get();
         $my_orders = $my_orders[0];
 
         $ordered_products = OrderProduct::where('order_id', $my_orders->id)->get();

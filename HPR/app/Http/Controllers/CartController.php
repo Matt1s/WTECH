@@ -30,7 +30,7 @@ class CartController extends Controller
             return response()->json(['success' => false, 'message' => 'Not enough products in stock']);
         }
 
-        $my_orders = Order::where('user_id', 1)->where('state', 1)->get();
+        $my_orders = Order::where('user_id', 1)->where('state', 0)->get();
         echo count($my_orders);
         echo " ";
         echo $my_orders;
@@ -41,7 +41,7 @@ class CartController extends Controller
         $order->user_id = 1;
         $order->shipping_id = 1;
         $order->payment_method_id = 1;
-        $order->state = 1;
+        $order->state = 0;
         $order->name = "name";
         $order->lastname = "surname";
         $order->address_id = 1;
@@ -84,7 +84,7 @@ class CartController extends Controller
 
         $userID = 1;
 
-        $my_orders = Order::where('user_id', $userID)->where('state', 1)->get();
+        $my_orders = Order::where('user_id', $userID)->where('state', 0)->get();
         $my_orders = $my_orders[0];
 
         $ordered_products = OrderProduct::where('order_id', $my_orders->id)->get();
