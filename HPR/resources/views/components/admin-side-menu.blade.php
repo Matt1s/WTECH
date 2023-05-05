@@ -8,7 +8,7 @@
         <li><a href="/admin/materials"><i class="fas fa-boxes"></i>Materials</a></li>
         <li><a href="/admin/brands"><i class="fas fa-tags"></i>Brands</a></li>
         <li><a href="/admin/users"><i class="fas fa-users"></i>Users</a></li>
-        <li><a href="/admin/shipping"><i class="fas fa-shipping-fast"></i>Shipping methods</a></li>
+        <li><a href="/admin/shippings"><i class="fas fa-shipping-fast"></i>Shipping methods</a></li>
         <li><a href="/admin/payments"><i class="fas fa-money-check-alt"></i>Payment methods</a></li>
         <li><a href="/admin/banners"><i class="fas fa-images"></i>Banners</a></li>
         <li><a href="/admin/orders"><i class="fas fa-shopping-cart"></i>Orders</a></li>

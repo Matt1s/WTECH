@@ -10,6 +10,8 @@ use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminCategoryController;
 use App\Http\Controllers\AdminMaterialController;
 use App\Http\Controllers\AdminBrandController;
+use App\Http\Controllers\AdminShippingController;
+use App\Http\Controllers\AdminPaymentController;
 use App\Http\Controllers\IndexController;
 
 /*
@@ -60,6 +62,15 @@ Route::post('/admin/material/add', [AdminMaterialController::class, 'add'])->mid
 Route::get('/admin/brands', [AdminBrandController::class, 'getBrands'])->middleware(['auth']);
 Route::get('/admin/brand/{id}/delete', [AdminBrandController::class, 'delete'])->middleware(['auth']);
 Route::post('/admin/brand/add', [AdminBrandController::class, 'add'])->middleware(['auth']);
+
+Route::get('/admin/shippings', [AdminShippingController::class, 'getShippings'])->middleware(['auth']);
+Route::get('/admin/shipping/{id}/delete', [AdminShippingController::class, 'delete'])->middleware(['auth']);
+Route::post('/admin/shipping/add', [AdminShippingController::class, 'add'])->middleware(['auth']);
+
+Route::get('/admin/payments', [AdminPaymentController::class, 'getPayment'])->middleware(['auth']);
+Route::get('/admin/payment/{id}/delete', [AdminPaymentController::class, 'delete'])->middleware(['auth']);
+Route::post('/admin/payment/add', [AdminPaymentController::class, 'add'])->middleware(['auth']);
+
 
 
 
