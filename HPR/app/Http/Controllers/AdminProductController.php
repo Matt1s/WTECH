@@ -29,6 +29,10 @@ class AdminProductController extends Controller
         $materials = Material::all();
         $brands = Brand::all();
         $categories = Category::all();
+        // remove Men and Women from categories
+        $categories = $categories->filter(function ($value, $key) {
+            return $value->id != 1 && $value->id != 2;
+        });
 
 
         return view('admin-products', ['products' => $display_products, 'materials' => $materials, 'brands' => $brands, 'categories' => $categories]);
@@ -45,6 +49,14 @@ class AdminProductController extends Controller
         foreach ($products as $product) {
             $product->delete();
         }
+        // remove images from storage
+        $gallery = ProductDetails::where('id', $product_details->id)->first()->gallery;
+        $image_paths = $gallery->image_path;
+        print_r($image_paths);
+        foreach ($image_paths as $image_path) {
+            Storage::delete('public/products/' . basename($image_path));
+        }
+
         $product_details->delete();
 
         return redirect('/admin/products');
@@ -59,6 +71,9 @@ class AdminProductController extends Controller
         $materials = Material::all();
         $brands = Brand::all();
         $categories = Category::all();
+        $categories = $categories->filter(function ($value, $key) {
+            return $value->id != 1 && $value->id != 2;
+        });
 
         return view('admin-product-edit', ['product' => $product_details, 'materials' => $materials, 'brands' => $brands, 'categories' => $categories]);
     }

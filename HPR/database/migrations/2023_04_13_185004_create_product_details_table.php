@@ -14,7 +14,7 @@ class CreateProductDetailsTable extends Migration
             $table->text('description');
             $table->foreignId('category_id')->nullable();
             $table->foreignId('material_id')->nullable();
-            $table->foreignId('gallery_id')->constrained('galleries');
+            $table->foreignId('gallery_id');
             $table->foreignId('brand_id')->nullable();
             $table->timestamps();
         });

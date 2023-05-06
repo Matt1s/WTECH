@@ -9,28 +9,25 @@
         <div class="container-fluid my-1 my-md-5">
             <div class="row">
                 <div class="col-xs-12 col-lg-6 gallery d-none d-md-flex">
-                    <img src="..\images\products\product1.png" alt="product" class="img-fluid image-selected"/>
+                    <img src="{{asset($images[0])}}" alt="product" class="img-fluid image-selected"/>
                     <div class="thumbnails">
-                        <img src="..\images\products\product1.png" alt="product" class="img-fluid"/>
-                        <img src="..\images\products\product2.png" alt="product" class="img-fluid"/>
-                        <img src="..\images\products\product3.png" alt="product" class="img-fluid"/>
-                        <img src="..\images\products\product4.png" alt="product" class="img-fluid"/>
+                        @foreach($images as $image)
+                            <img src="{{asset($image)}}" alt="product" class="img-fluid"/>
+                        @endforeach
                     </div>
                 </div>
                 <div class="col-xs-12 col-lg-6 gallery d-flex d-md-none">
                     <div class="swiper gallery-mobile">
                         <div class="swiper-wrapper">
-                          <div class="swiper-slide"><img src="..\images\products\product1.png" alt="product" class="img-fluid"/></div>
-                          <div class="swiper-slide"><img src="..\images\products\product2.png" alt="product" class="img-fluid"/></div>
-                          <div class="swiper-slide"><img src="..\images\products\product3.png" alt="product" class="img-fluid"/></div>
-                          <div class="swiper-slide"><img src="..\images\products\product4.png" alt="product" class="img-fluid"/></div>
+                            @foreach($images as $image)
+                                <div class="swiper-slide"><img src="{{asset($image)}}" alt="product" class="img-fluid"/></div>
+                            @endforeach
                         </div>
                         <div class="swiper-pagination"></div>
                       </div>
                 </div>
                 <div class="col-xs-12 col-lg-6">
-                    <h1 class="fw-bold my-3 mb-lg-5">OCEĽOVÉ POZLÁTENÉ 
-                        NÁUŠNICE KRÍŽIK</h1>
+                    <h1 class="fw-bold my-3 mb-lg-5">{{ $product_details->name }}</h1>
                     <ul class="nav nav-tabs nav-justified">
                         <li class="nav-item">
                             <a class="nav-link active fw-bold" href="#popis">Popis produktu</a>
@@ -65,23 +62,22 @@
                                     <li>72</li> -->
 
                                     @for ($i = 0; $i < count($products); $i++)
-                                        <li>{{ $products[$i]['size'] }}</li>
+                                        @if($i == 0)
+                                            <li class="active">{{ $products[$i]['size'] }}</li>
+                                        @else
+                                            <li>{{ $products[$i]['size'] }}</li>
+                                        @endif
                                     @endfor
                                     
                                 
 
                                 </ul>
-                                @for ($i = 0; $i < count($products); $i++)
-                                       <p class="product-id"  style="display:none"   >{{ $products[$i]['id'] }}</p>
-                                @endfor
-
                             </div>
                         </div>
 
                         <div>
                             <p class="fw-bold">Cena</p>
-                           
-                           <p>{{ $products[0]['price'] }} €</p>
+                            <p id="price">{{ $products[0]['price'] }} €</p>
 
                         </div>
 
@@ -109,6 +105,8 @@
         <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
         <script>
+
+
             
             let index = 0;
 
@@ -148,13 +146,16 @@
                     console.log(index);
                     
                     // remove active class from all list items
-                
-                
                     document.querySelectorAll('.size-picker ul li').forEach(otherItem => {
                         otherItem.classList.remove('active');
                     });
                     // add active class to clicked list item
                     item.classList.add('active');
+
+                    // change price
+                    var prices = @json($products);
+                    document.querySelector('#price').innerHTML = prices[index]['price'] + ' €';
+
                 });
             });
 

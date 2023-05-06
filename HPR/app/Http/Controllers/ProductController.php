@@ -12,13 +12,6 @@ class ProductController extends Controller
     public function index($product_details_id)
     // public function index()
     {
-        echo "produkty gotowe do wyswietlenia: ";
-        echo $product_details_id;
-        echo " ";
-   
-        
-        // get description from product_details with id = $id
-        
          // get description from product_details with id = $id
         $product_details = ProductDetails::where('id', $product_details_id)->first();
 
@@ -37,7 +30,9 @@ class ProductController extends Controller
 
         for ($i=0; $i < count($products); $i++) { 
 
-
+            $gallery = ProductDetails::where('id', $products[$i]->product_details_id)->first()->gallery;
+            // split image_path string into array
+            $image_paths = $gallery->image_path;
             $product = array(
                 'id' => $products[$i]->id,
                 'price' => $products[$i]->price,
@@ -58,6 +53,7 @@ class ProductController extends Controller
         [
             'product_details' => $product_details,
             'products' => $products_display,
+            'images' => $image_paths,
             // 'prices' => $prices,
             // 'sizes' => $sizes,
             // 'quantities' => $quantities,
