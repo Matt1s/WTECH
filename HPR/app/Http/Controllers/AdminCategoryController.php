@@ -24,7 +24,7 @@ class AdminCategoryController extends Controller
                 array_push($categories, $child);
             }
         }
-        return view('admincategories', ['categories' => $categories]);
+        return view('admin-categories', ['categories' => $categories]);
     }
 
     public function delete($id)

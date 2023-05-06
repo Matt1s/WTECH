@@ -22,6 +22,7 @@ class CreateUsersTable extends Migration
             $table->string('password');
             $table->string('phone_number')->nullable();
             $table->foreignId('address_id')->nullable()->constrained('addresses');
+            $table->integer('role')->default(0);
             $table->rememberToken();
             $table->timestamps();
         });

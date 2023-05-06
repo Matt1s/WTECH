@@ -13,6 +13,7 @@ use App\Http\Controllers\AdminBrandController;
 use App\Http\Controllers\AdminShippingController;
 use App\Http\Controllers\AdminPaymentController;
 use App\Http\Controllers\IndexController;
+use App\Http\Controllers\AdminProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -49,27 +50,43 @@ Route::get('/thankyou', function () {
     return view('thankyou');
 })->name('thankyou');
 
-Route::get('/admin', [AdminDashboardController::class, 'index'])->middleware(['auth'])->name('admin');
+Route::get('/admin', [AdminDashboardController::class, 'index'])->middleware(['checkRole'])->name('admin');
 
-Route::get('/admin/categories', [AdminCategoryController::class, 'getCategories'])->middleware(['auth']);
-Route::get('/admin/category/{id}/delete', [AdminCategoryController::class, 'delete'])->middleware(['auth']);
-Route::post('/admin/category/add', [AdminCategoryController::class, 'add'])->middleware(['auth']);
+Route::get('/admin/categories', [AdminCategoryController::class, 'getCategories'])->middleware(['checkRole']);
+Route::get('/admin/category/{id}/delete', [AdminCategoryController::class, 'delete'])->middleware(['checkRole']);
+Route::post('/admin/category/add', [AdminCategoryController::class, 'add'])->middleware(['checkRole']);
 
-Route::get('/admin/materials', [AdminMaterialController::class, 'getMaterials'])->middleware(['auth']);
-Route::get('/admin/material/{id}/delete', [AdminMaterialController::class, 'delete'])->middleware(['auth']);
-Route::post('/admin/material/add', [AdminMaterialController::class, 'add'])->middleware(['auth']);
+Route::get('/admin/materials', [AdminMaterialController::class, 'getMaterials'])->middleware(['checkRole']);
+Route::get('/admin/material/{id}/delete', [AdminMaterialController::class, 'delete'])->middleware(['checkRole']);
+Route::post('/admin/material/add', [AdminMaterialController::class, 'add'])->middleware(['checkRole']);
 
-Route::get('/admin/brands', [AdminBrandController::class, 'getBrands'])->middleware(['auth']);
-Route::get('/admin/brand/{id}/delete', [AdminBrandController::class, 'delete'])->middleware(['auth']);
-Route::post('/admin/brand/add', [AdminBrandController::class, 'add'])->middleware(['auth']);
+Route::get('/admin/brands', [AdminBrandController::class, 'getBrands'])->middleware(['checkRole']);
+Route::get('/admin/brand/{id}/delete', [AdminBrandController::class, 'delete'])->middleware(['checkRole']);
+Route::post('/admin/brand/add', [AdminBrandController::class, 'add'])->middleware(['checkRole']);
 
-Route::get('/admin/shippings', [AdminShippingController::class, 'getShippings'])->middleware(['auth']);
-Route::get('/admin/shipping/{id}/delete', [AdminShippingController::class, 'delete'])->middleware(['auth']);
-Route::post('/admin/shipping/add', [AdminShippingController::class, 'add'])->middleware(['auth']);
+Route::get('/admin/shippings', [AdminShippingController::class, 'getShippings'])->middleware(['checkRole']);
+Route::get('/admin/shipping/{id}/delete', [AdminShippingController::class, 'delete'])->middleware(['checkRole']);
+Route::post('/admin/shipping/add', [AdminShippingController::class, 'add'])->middleware(['checkRole']);
 
-Route::get('/admin/payments', [AdminPaymentController::class, 'getPayment'])->middleware(['auth']);
-Route::get('/admin/payment/{id}/delete', [AdminPaymentController::class, 'delete'])->middleware(['auth']);
-Route::post('/admin/payment/add', [AdminPaymentController::class, 'add'])->middleware(['auth']);
+Route::get('/admin/payments', [AdminPaymentController::class, 'getPayment'])->middleware(['checkRole']);
+Route::get('/admin/payment/{id}/delete', [AdminPaymentController::class, 'delete'])->middleware(['checkRole']);
+Route::post('/admin/payment/add', [AdminPaymentController::class, 'add'])->middleware(['checkRole']);
+
+Route::get('/admin/products', [AdminProductController::class, 'getProducts'])->middleware(['checkRole']);
+Route::get('/admin/product/{id}/delete', [AdminProductController::class, 'delete'])->middleware(['checkRole']);
+Route::get('/admin/product/{id}/edit', [AdminProductController::class, 'edit'])->middleware(['checkRole']);
+Route::post('/admin/product/{id}/save', [AdminProductController::class, 'save'])->middleware(['checkRole']);
+Route::post('/admin/product/add', [AdminProductController::class, 'add'])->middleware(['checkRole']);
+
+
+Route::post('/admin/variation/{id}/save', [AdminProductController::class, 'saveVariation'])->middleware(['checkRole']);
+Route::get('/admin/variation/{id}/delete', [AdminProductController::class, 'deleteVariation'])->middleware(['checkRole']);
+Route::post('/admin/product/{id}/variation/add', [AdminProductController::class, 'addVariation'])->middleware(['checkRole']);
+Route::post('/admin/product/{id}/gallery/add', [AdminProductController::class, 'addGallery'])->middleware(['checkRole']);
+Route::get('/admin/product/{id}/gallery/delete/{index}', [AdminProductController::class, 'removeImage'])->middleware(['checkRole']);
+
+
+
 
 
 

@@ -22,7 +22,7 @@ class CheckoutController extends Controller
 
 
         
-        $user_id = 1;
+        $user_id = auth()->user()->id;
 
         //get user 
         $user = User::where('id', $user_id)->first();
@@ -76,7 +76,38 @@ class CheckoutController extends Controller
         ]);
     }
 
-    public function save(){
+    public function save(Request $request){
+        $my_orders = Order::where('user_id', auth()->user()->id)->where('state', 0)->get();
+        $my_orders = $my_orders[0];
+
+        $my_orders->name = $request->input('fname');
+        $my_orders->lastname = $request->input('lname');
+        $my_orders->phone_number = $request->input('tel');
+        $my_orders->email = $request->input('email');
+
+        $my_orders->payment_method_id = $request->input('payment');
+        $my_orders->shipping_id = $request->input('shipping');
+
+        $address = new Address();
+        $address->street = $request->input('street');
+        $address->town = $request->input('city');
+        $address->postcode = $request->input('psc');
+        $address->country = $request->input('country');
+        $address->number = $request->input('number');
+        $address->save();
+
+        $my_orders->address_id = $address->id;
+
+        $order_products = OrderProduct::where('order_id', $my_orders->id)->get();
+
+        foreach ($order_products as $order_product) {
+            $product = Product::where('id', $order_product->product_id)->first();
+            $product->quantity = $product->quantity - $order_product->quantity;
+            $product->save();
+        }
+
+        $my_orders->state = 1;
+        $my_orders->save();
         return redirect('/thankyou');
     }
 

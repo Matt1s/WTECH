@@ -16,6 +16,9 @@
             <!-- Font Awesome -->
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
 
+            <!-- Notify JS -->
+            <script src="{{ asset('js/notify.min.js') }}"></script>
+
         </head>
     <body>
         <x-admin-side-menu></x-admin-side-menu>
