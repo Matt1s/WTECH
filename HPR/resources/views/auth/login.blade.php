@@ -33,7 +33,7 @@
             </div>
 
             <div class="flex items-center justify-end mt-4">
-            <button class="d-flex mt-1 text-uppercase fw-bold btn btn-dark justify-content-between" type="submit"> Prihlásiť sa 
+            <button class="d-flex mt-1 text-uppercase fw-bold btn btn-dark justify-content-between" id="login" type="submit"> Prihlásiť sa 
                 <img src="./images/icons/chevron-right-figma.svg" alt="arrow right" class="img-fluid" />
                 </button>
 
@@ -48,3 +48,4 @@
         </form>
     </x-auth-card>
 </x-guest-layout>
+

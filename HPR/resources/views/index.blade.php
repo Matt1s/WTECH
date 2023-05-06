@@ -77,6 +77,10 @@
         
         <!-- Initialize Swiper -->
         <script>
+
+          isLogged();
+    
+
           var swiper = new Swiper(".banners", {
             slidesPerView: 2.2,
             spaceBetween: 30,

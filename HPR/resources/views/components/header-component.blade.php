@@ -86,10 +86,10 @@
                     alt="user icon"
                     class="img-fluid"
                     />
-            </a>
+                    </a>
                 @endif
 
-            <a href="/cart">
+            <a id='cart' style="cursor:pointer;">
                 <img
                 src="..\images\icons\cart.svg"
                 alt="cart icon"
@@ -112,6 +112,8 @@
         }
     </style>
 
+
+   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script>
         function toggleSearch() {
             var searchForm = document.getElementById("search-form");
@@ -124,6 +126,38 @@
                 window.location.href = "/search/" + query;
             }
         }
+
+
+        document.getElementById("cart").addEventListener("click", goToCart);
+        
+        function goToCart(){
+            const logged = <?php echo json_encode(auth()->check()); ?>;
+            console.log(logged);
+            
+            const cart = JSON.parse(localStorage.getItem('cart'));
+
+            if(logged){
+                window.location.href = "/cart";
+            }
+            
+            console.log("testik");  
+            console.log(cart);
+            axios.post('/cart/guest',
+            {
+                cart: cart
+            }
+            ).then(function (response) {
+                    console.log(response.data);
+                    var queryString = '?data=' + JSON.stringify(response.data);
+                      window.location.href = '/cart' + queryString;
+                    
+                
+            }).catch(function (error) {
+                console.log(error);
+                aler("Something went wrong")
+            });        
+        }
+
 
 
 
