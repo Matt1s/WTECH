@@ -11,30 +11,90 @@ use App\Models\ProductDetails;
 
 class CategoryController extends Controller
 {
-    public function index($categoryName)
+    public function index($categoryName, Request $request)
     {
         // echo $categoryName;
 
         $category = Category::where('id', ucfirst($categoryName))->first();
 
         // echo $category;
-
-        $product_details = ProductDetails::where('category_id', $category->id)->get();
-
-        // echo $product_details;
-
         $product_details_ids = array();
 
-        for ($i = 0; $i < count($product_details); $i++) {
-            array_push($product_details_ids, $product_details[$i]->id);
+        if (isset($request['brand']) && isset($request['material'])){
+            $brands = explode(",", $request['brand']);
+            $materials = explode(",", $request['material']);
+
+            $brand_ids = array();
+            for ($i = 0; $i < count($brands); $i++) {
+                $brand = Brand::where('name', $brands[$i])->first();
+                array_push($brand_ids, $brand->id);
+            }
+
+
+            $material_ids = array();
+            for ($i = 0; $i < count($materials); $i++) {
+                $material = Material::where('name', $materials[$i])->first();
+                array_push($material_ids, $material->id);
+            }
+
+            // find product_details_id by brand_id and material_id
+            $product_details = ProductDetails::where('category_id', $category->id)->whereIn('brand_id', $brand_ids)->whereIn('material_id', $material_ids)->get();
+
+            for ($i = 0; $i < count($product_details); $i++) {
+                array_push($product_details_ids, $product_details[$i]->id);
+            }
         }
-        // echo "<br>ALL PRODUCTS: " . count($product_details) . "<br>";
 
+        else if (isset($request['brand'])){
+            $brands = explode(",", $request['brand']);
+            print_r($brands);
 
+            // find category ID by name
+            $brand_ids = array();
+            for ($i = 0; $i < count($brands); $i++) {
+                $brand = Brand::where('name', $brands[$i])->first();
+                array_push($brand_ids, $brand->id);
+            }
 
+            $product_details = ProductDetails::where('category_id', $category->id)->whereIn('brand_id', $brand_ids)->get();
 
+            for ($i = 0; $i < count($product_details); $i++) {
+                array_push($product_details_ids, $product_details[$i]->id);
+            }
 
-        // $products = Product::whereIn('product_details_id', $product_details_ids)->get();
+        }
+
+        // filter products by material
+        else if (isset($request['material'])) {
+
+            // split by comma
+            $materials = explode(",", $request['material']);
+            print_r($materials);
+
+            // find category ID by name
+            $material_ids = array();
+            for ($i = 0; $i < count($materials); $i++) {
+                $material = Material::where('name', $materials[$i])->first();
+                array_push($material_ids, $material->id);
+            }
+
+            $product_details = ProductDetails::where('category_id', $category->id)->whereIn('material_id', $material_ids)->get();
+
+            for ($i = 0; $i < count($product_details); $i++) {
+                array_push($product_details_ids, $product_details[$i]->id);
+            }
+        }
+
+        else{
+            $product_details = ProductDetails::where('category_id', $category->id)->get();
+
+            $product_details_ids = array();
+
+            for ($i = 0; $i < count($product_details); $i++) {
+                array_push($product_details_ids, $product_details[$i]->id);
+            }
+        }
+
 
         // from product get first product of each product_details_id
         $products = array();
@@ -52,14 +112,12 @@ class CategoryController extends Controller
                 continue;
             }
 
-
             array_push($products, $product);
-            //echo $product;
         }
 
         $per_page = 8;
 
-        $products = Product::whereIn('product_details_id', $product_details_ids)->paginate($per_page, ['*'], 'page', $page);
+        // $products = Product::whereIn('product_details_id', $product_details_ids)->paginate($per_page, ['*'], 'page', $page);
 
         // sort products by price
         if (isset($_GET['order'])) {
@@ -74,33 +132,6 @@ class CategoryController extends Controller
             }
         }
 
-        // filter products by material
-        if (isset($_GET['material'])) {
-
-            // split by comma
-            $materials = explode(",", $_GET['material']);
-            print_r($materials);
-
-            // find category ID by name
-            $material_ids = array();
-            for ($i = 0; $i < count($materials); $i++) {
-                $material = Material::where('name', $materials[$i])->first();
-                array_push($material_ids, $material->id);
-            }
-
-            // print_r($material_ids);
-            $product_details_ids = array();
-
-            // find product_details_id by material_id
-            for ($i = 0; $i < count($material_ids); $i++) {
-                $product_details = ProductDetails::where('material_id', $material_ids[$i])->where('category_id', $category->id)->get();
-                for ($j = 0; $j < count($product_details); $j++) {
-                    array_push($product_details_ids, $product_details[$j]->id);
-                }
-            }
-
-            print_r($product_details_ids);
-        }
 
         // TODO: sort by POPULARITY, NEWEST
 
