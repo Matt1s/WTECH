@@ -41,6 +41,7 @@ Route::get('/dashboard', function () {
 Route::get('/product/{product_details_id}', [ProductController::class, 'index']);
 
 Route::get('/cart', [CartController::class, "getCart"]);
+Route::post('/cart/guest', [CartController::class, "getCartGuest"]);
 Route::post('/add-to-cart', [CartController::class, 'addToCart']);
 
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');

@@ -75,6 +75,10 @@
             </div>
         </div>
         <script>
+
+    
+
+
             function getVals(){
                 // Get slider values
                 var parent = this.parentNode;

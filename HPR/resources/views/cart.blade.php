@@ -22,21 +22,21 @@
           <div>
             <h6>Názov produktu</h6>
             <p class="text-uppercase cart-product-name">
-              {{$ordered_products_details[$i]['name']}}
+              {{$ordered_products_details[$i]->name}}
             </p>
           </div>
 
           <div>
             <h6>Veľkost</h6>
             <p class="cart-product-other">
-             {{$products[$i]['size']}}
+             {{$products[$i]->size}}
             </p>
           </div>
 
           <div>
             <h6>Cena</h6>
             <p class="cart-product-other">
-              {{$products[$i]['price']}}€
+             {{$products[$i]->price}}€
             </p>
           </div>
 
@@ -53,7 +53,7 @@
               <input
                 type="number"
                 class="form-control text-center"
-                value="{{$ordered_products_info[$i]['quantity']}}"
+                value="{{$ordered_products_info[$i]->quantity}}"
                 id="quantity-input"
               />
               <button
@@ -101,7 +101,8 @@
         <button
           class="d-flex text-uppercase btn btn-dark justify-content-between align-items-center cart-summary-button"
           type="submit"
-          onClick = "window.location.href = '{{ route('checkout') }}'"
+          id = "checkout"
+     
         >
           kontaktné údaje
           <img
@@ -141,6 +142,40 @@
       }
     });
   });
+
+
+  document.getElementById("checkout").addEventListener("click", checkout);
+
+
+  function checkout(){
+    const logged = <?php echo json_encode(auth()->check()); ?>;
+    console.log(logged);
+
+    if(logged){
+      window.location.href = '{{ route('checkout') }}';
+    }
+    
+    const cart = JSON.parse(localStorage.getItem('cart'));
+
+         
+    axios.post('/cart/guest',
+    {
+        cart: cart
+    }
+    ).then(function (response) {
+
+      var queryString = '?data=' + JSON.stringify(response.data);
+        window.location.href = '/checkout' + queryString;
+    }).catch(function (error) {
+        console.log(error);
+        aler("Something went wrong")
+    }); 
+
+
+    
+  }
+
+
 </script>
 
 @endsection
