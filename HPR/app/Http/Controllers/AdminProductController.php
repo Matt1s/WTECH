@@ -73,4 +73,48 @@ class AdminProductController extends Controller
 
         return redirect('/admin/product/' . $id . '/edit?saved=true');
     }
+
+    public function saveVariation(Request $request, $id)
+    {
+
+        $product_details_id = ProductDetails::find($id)->id;
+        $product = Product::find($id);
+
+        $product->size = $request->size;
+        $product->price = $request->price;
+        $product->quantity = $request->quantity;
+
+        // update product_details
+        $product->save();
+
+        return redirect('/admin/product/' . $product_details_id . '/edit?saved=true');
+    }
+
+    public function deleteVariation($id)
+    {
+        $product_details_id = Product::find($id)->product_details_id;
+        $product = Product::find($id);
+        $product->delete();
+
+        return redirect('/admin/product/' . $product_details_id . '/edit?removed=true');
+    }
+
+    public function addVariation(Request $request, $id)
+    {
+
+        $product = new Product();
+        $product->product_details_id = $id;
+        $product->size = $request->size;
+        $product->price = $request->price;
+        $product->quantity = $request->quantity;
+        $product->state = 1;
+
+        // update product_details
+        $product->save();
+
+        echo $id;
+
+        return redirect('/admin/product/' . $id . '/edit?added=true');
+    }
+
 }

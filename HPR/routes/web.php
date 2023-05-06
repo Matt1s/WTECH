@@ -78,6 +78,11 @@ Route::get('/admin/product/{id}/edit', [AdminProductController::class, 'edit'])-
 Route::post('/admin/product/{id}/save', [AdminProductController::class, 'save'])->middleware(['auth']);
 Route::post('/admin/product/add', [AdminProductController::class, 'add'])->middleware(['auth']);
 
+Route::post('/admin/variation/{id}/save', [AdminProductController::class, 'saveVariation'])->middleware(['auth']);
+Route::get('/admin/variation/{id}/delete', [AdminProductController::class, 'deleteVariation'])->middleware(['auth']);
+Route::post('/admin/product/{id}/variation/add', [AdminProductController::class, 'addVariation'])->middleware(['auth']);
+
+
 
 
 

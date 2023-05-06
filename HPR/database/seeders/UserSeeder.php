@@ -12,7 +12,7 @@ class UserSeeder extends Seeder
     {
 
         $user = User::create([
-                'email' => 'mattpakan@pakan.com',
+                'email' => 'mattpakan@gmail.com',
                 'password' => Hash::make('12345678')
             ]);
         }
