@@ -214,8 +214,8 @@
             });
             
             function addToCart(product_id, size, quantity) {
-                
-                console.log( product_id,  size, quantity)
+            
+            console.log( product_id,  size, quantity)
             axios.post('/add-to-cart', {
             // Pass any data you want to send to the server
             productId: Number(product_id),
@@ -225,9 +225,21 @@
             .then(function(response) {
             // Handle the response from the server
             console.log("response.data",response.data);
-            console.log("response.data.success",response.data.success);
             if(response.data.success == true){
                 alert("Produkt bol pridaný do košíka");
+
+                const product = response.data.product;
+                const product_details = response.data.product_details;
+                const token = localStorage.getItem('token');
+
+                if(product == null || product_details == null || token == null){
+                    alert("Produkt sa nepodarilo pridať do košíka");
+                    return;
+                }
+                const item = [token,product,product_details,quantity]
+                addToLocalCart(item);
+
+
             }
             else
             {

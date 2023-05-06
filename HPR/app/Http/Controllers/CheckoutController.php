@@ -17,9 +17,26 @@ use App\Models\Shipping;
 class CheckoutController extends Controller
 {
     public function index()
-    {   
-        echo "checkout";
+    {    
 
+        $queryString = request()->query();
+
+        // print_r ($queryString['data']);
+
+        $data =json_decode($queryString['data']);
+
+        if(!auth()->check())
+        {   
+            $shippings = Shipping::all();
+            $payments = Payment::all();
+            return view('checkout',[
+            'shippings' => $shippings,
+            'payments' => $payments,
+            'price_not_dph' => $data->price_not_dph,
+            'dph' => $data->dph,
+            'total_price' => $data->total_price]);
+
+        }
 
         
         $user_id = auth()->user()->id;

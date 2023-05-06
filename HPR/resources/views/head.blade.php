@@ -31,4 +31,7 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
     
         <link rel="stylesheet" href="{{ asset('css/main.css') }}"/>
+
+      <script src="{{ asset('js/script.js') }}"> </script>
+
     </head>

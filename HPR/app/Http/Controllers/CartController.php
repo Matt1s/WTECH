@@ -25,10 +25,21 @@ class CartController extends Controller
 
         $product_details = ProductDetails::where('id', $product->product_details_id)->first();
 
-
         if($product->quantity < $quantity){
             return response()->json(['success' => false, 'message' => 'Not enough products in stock']);
         }
+
+
+        if(!auth()->check())
+            {
+             return response()->json(['success' => true, 'message' => 'Item added to cart',
+                'product' => $product,
+                'product_details' => $product_details,
+            ]);  
+            }
+
+
+
 
         $my_orders = Order::where('user_id', auth()->user()->id)->where('state', 0)->get();
 
@@ -79,9 +90,48 @@ class CartController extends Controller
     {
         // echo "getCart";
 
+        //get query string from url
+        $queryString = request()->query();
+
+        $data =json_decode($queryString['data']);
+
+        
+        if(!auth()->check())
+        {
+            return view('cart',
+            [
+                'ordered_products_info' => $data->ordered_products_info,
+                'products' => $data->products,
+                'ordered_products_details' => $data->ordered_products_details,
+            'price_not_dph' => $data->price_not_dph,
+            'dph' => $data->dph,
+            'total_price' => $data->total_price
+            
+        ]);
+        }
+    
+
+        
+        
+
         $userID = auth()->user()->id;
 
         $my_orders = Order::where('user_id', $userID)->where('state', 0)->get();
+
+        if(count($my_orders) == 0){
+            return view('cart',
+            [
+                'ordered_products_info' => array(),
+                'products' => array(),
+                'ordered_products_details' => array(),
+                'price_not_dph' => "",
+                'dph' => "",
+                'total_price' => ""
+    
+            ]);
+        }
+
+
         $my_orders = $my_orders[0];
 
         $ordered_products = OrderProduct::where('order_id', $my_orders->id)->get();
@@ -99,16 +149,16 @@ class CartController extends Controller
 
             array_push($products, $product);
             array_push($ordered_products_details, $product_details);
-            echo "PRODUCT and DETAILS:  ";
+            // echo "PRODUCT and DETAILS:  ";
 
-            echo $product;
-            echo $product_details;
+            // echo $product;
+            // echo $product_details;
         }
+        
+        // echo $ordered_products;
 
-        echo $ordered_products;
-
-        echo "TOTAL PRICE: ";
-        echo $total_price;
+        // echo "TOTAL PRICE: ";
+        // echo $total_price;
         
         $price_not_dph = number_format($total_price * 0.8,2);
         $dph = number_format($total_price * 0.2,2);
@@ -126,6 +176,55 @@ class CartController extends Controller
     
         
     }
+
+
+    public function getCartGuest(Request $request)
+    {
+
+        // parse json request data
+        $cart = $request->cart;
+        
+        $products = array();
+        $ordered_products_details = array();
+        $ordered_products_info = array();
+
+        $total_price = 0;
+
+        for ($i=0; $i < count($cart); $i++) { 
+            $product = $cart[$i][1];
+            $product_details = $cart[$i][2];
+            $quantity = [
+                "quantity" => $cart[$i][3]
+            ];
+            
+
+            $total_price = $total_price + $product["price"] * $quantity["quantity"];
+
+            array_push($products, $product);
+            array_push($ordered_products_details, $product_details);
+            array_push($ordered_products_info, $quantity);
+            
+           
+
+            
+        }
+
+        $price_not_dph = number_format($total_price * 0.8,2);
+        $dph = number_format($total_price * 0.2,2);
+
+
+        return response()->json
+        ([
+            'ordered_products_info' => $ordered_products_info,
+            'products' => $products,
+            'ordered_products_details' => $ordered_products_details,
+            'price_not_dph' => $price_not_dph,
+            'dph' => $dph,
+            'total_price' => $total_price]
+        );
+
+    }
+
 
 
 }
