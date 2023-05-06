@@ -74,6 +74,8 @@ Route::post('/admin/payment/add', [AdminPaymentController::class, 'add'])->middl
 
 Route::get('/admin/products', [AdminProductController::class, 'getProducts'])->middleware(['auth']);
 Route::get('/admin/product/{id}/delete', [AdminProductController::class, 'delete'])->middleware(['auth']);
+Route::get('/admin/product/{id}/edit', [AdminProductController::class, 'edit'])->middleware(['auth']);
+Route::post('/admin/product/{id}/save', [AdminProductController::class, 'save'])->middleware(['auth']);
 Route::post('/admin/product/add', [AdminProductController::class, 'add'])->middleware(['auth']);
 
 

@@ -15,39 +15,24 @@
                     <th>Brand</th>
                     <th>Category</th>
                     <th>Image</th>
+                    <th>Variations</th>
                     <th>Edit</th>
                     <th>Delete</th>
-
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Material</th>
-                    <th>Brand</th>
-                    <th>Category</th>
-                    <th>Image</th>
-                    <th>Edit</th>
-                    <th>Delete</th>
-
                 </tr>
-            @for($i = 0; $i < count($products); $i+=2)
+            @for($i = 0; $i < count($products); $i+=1)
+                @if(isset($products[$i]))
                 <tr>
-                    <td>{{ $products[$i]->id }}</td>
-                    <td class="name">{{ $products[$i]->name }}</td>
+                    <td>{{ $products[$i]?->id }}</td>
+                    <td class="name">{{ $products[$i]?->name }}</td>
                     <td>{{ $products[$i]->material?->name }}</td>
                     <td>{{ $products[$i]->brand?->name }}</td>
                     <td>{{ $products[$i]->category?->name }}</td>
                     <td><img src="{{ $products[$i]->gallery?->image_path[0]}}"/></td>
-                    <td><a class="btn btn-warning" href="/admin/product/{{ $products[$i] }}/edit">Edit</a></td>
-                    <td><a class="btn btn-danger" href="/admin/product/{{ $products[$i] }}/delete">Delete</a></td>
-
-                    <td>{{ $products[$i+1]->id }}</td>
-                    <td class="name">{{ $products[$i+1]->name }}</td>
-                    <td>{{ $products[$i+1]->material?->name }}</td>
-                    <td>{{ $products[$i+1]->brand?->name }}</td>
-                    <td>{{ $products[$i+1]->category?->name }}</td>
-                    <td><img src="{{ $products[$i+1]->gallery?->image_path[0]}}"/></td>
-                    <td><a class="btn btn-warning" href="/admin/product/{{ $products[$i+1] }}/edit">Edit</a></td>
-                    <td><a class="btn btn-danger" href="/admin/product/{{ $products[$i+1] }}/delete">Delete</a></td>
+                    <td>{{ count($products[$i]->products) }}</td>
+                    <td><a class="btn btn-warning btn" href="/admin/product/{{ $products[$i]->id }}/edit">Edit</a></td>
+                    <td><a class="btn btn-danger btn" href="/admin/product/{{ $products[$i]->id }}/delete">Delete</a></td>
                 </tr>
+                @endif
             @endfor
             </table>
         </div>

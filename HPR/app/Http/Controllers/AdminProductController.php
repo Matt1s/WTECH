@@ -5,6 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\ProductDetails;
+use App\Models\Material;
+use App\Models\Brand;
+use App\Models\Category;
+
 
 class AdminProductController extends Controller
 {
@@ -23,5 +27,50 @@ class AdminProductController extends Controller
 
 
         return view('admin-products', ['products' => $display_products]);
+    }
+
+    public function delete($id)
+    {
+        $product_details = ProductDetails::find($id);
+
+        // delete products, where product.product_details_id = product_details.id
+        $products = Product::where('product_details_id', $product_details?->id)->get();
+        // delete all products
+
+        foreach ($products as $product) {
+            $product->delete();
+        }
+        $product_details->delete();
+
+        return redirect('/admin/products');
+    }
+
+    public function edit($id)
+    {
+        $product_details = ProductDetails::find($id);
+        $variations = Product::where('product_details_id', $product_details?->id)->get();
+        $product_details->variations = $variations;
+
+        $materials = Material::all();
+        $brands = Brand::all();
+        $categories = Category::all();
+
+        return view('admin-product-edit', ['product' => $product_details, 'materials' => $materials, 'brands' => $brands, 'categories' => $categories]);
+    }
+
+    public function save(Request $request, $id)
+    {
+        $product_details = ProductDetails::find($id);
+
+        $product_details->name = $request->name;
+        $product_details->description = $request->description;
+        $product_details->material_id = $request->material;
+        $product_details->brand_id = $request->brand;
+        $product_details->category_id = $request->category;
+
+        // update product_details
+        $product_details->save();
+
+        return redirect('/admin/product/' . $id . '/edit?saved=true');
     }
 }
