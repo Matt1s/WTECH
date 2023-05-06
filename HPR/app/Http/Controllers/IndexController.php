@@ -36,12 +36,13 @@ class IndexController extends Controller
         for ($i = 0; $i < 7; $i++) {
             $product = Product::where('id', rand(1, $product_count))->first();
             $product_details = ProductDetails::where('id', $product->product_details_id)->first();
+            $image = $product_details->gallery->image_path[0]; 
             $product = array(
                 'id' => $product_details->id,
                 'name' => strtoupper($product_details->name),
                 'description' => $product_details->description,
                 'price' => $product->price,
-                'image' => $product_details->image,
+                'image' => $image,
             );
             array_push($products_display_ready, $product);
         }

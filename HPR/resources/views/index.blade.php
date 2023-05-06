@@ -25,7 +25,7 @@
         <div class="swiper-wrapper">
         @foreach($products as $product)
             <div class="swiper-slide product">
-                <img src="./images/products/product.png" alt="Produkt">
+                <img src="{{ asset($product['image']) }}" alt="Produkt">
                 <a href="/product/{{$product['id']}}" class="text-decoration-none text-black" style="width: 100%">
                 <div class="product-description">
                     <h2>

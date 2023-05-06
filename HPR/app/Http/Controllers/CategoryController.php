@@ -152,12 +152,13 @@ class CategoryController extends Controller
 
         for ($i = 0; $i < count($products); $i++) {
             $product_details = ProductDetails::where('id', $products[$i]->product_details_id)->first();
+            $image = $product_details->gallery->image_path[0];
             $product = array(
                 'id' => $products[$i]->product_details_id,
                 'name' => $product_details->name,
                 'description' => $product_details->description,
                 'price' => $products[$i]->min_price,
-                'image' => $products[$i]->gallery_id,
+                'image' => $image,
             );
             array_push($products_display_ready, $product);
         }
