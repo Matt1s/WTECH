@@ -64,11 +64,17 @@ tr.child td:nth-child(1) {
     padding-left: 2rem;
 }
 
+th {
+    text-align: center;
+    text-transform: uppercase;
+}
+
 tr:nth-child(odd) {
     background-color: white;
 }
 
-td {
+td,
+th {
     border: 1px solid #ccc;
     padding: 5px;
 }
@@ -83,4 +89,81 @@ td {
     padding: 10px;
     flex: 1;
     width: 100%;
+}
+
+table {
+    width: 100%;
+    margin-top: 2rem;
+}
+
+table th {
+    width: 100%;
+    padding: 5px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+table tr {
+    display: flex;
+}
+
+table td {
+    width: 100%;
+    padding: 5px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.name {
+    font-weight: bold;
+    font-size: 0.7rem;
+}
+
+table {
+    border: 5px solid black;
+}
+
+table img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
+
+.product-gallery {
+    display: flex;
+    width: 100%;
+    overflow-x: scroll;
+}
+
+.product-gallery form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-gallery-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-gallery-image img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+}
+
+h1+a {
+    display: flex !important;
+    align-items: center;
+}
+
+.modal-lg {
+    max-width: 1200px !important;
 }

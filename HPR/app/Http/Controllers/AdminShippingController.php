@@ -15,21 +15,21 @@ class AdminShippingController extends Controller
         $shippings = Shipping::all();
 
         
-        return view('adminshippings', ['shippings' => $shippings]);
+        return view('admin-shippings', ['shippings' => $shippings]);
     }
 
     public function delete($id)
     {
-        // remove material_id from product_details table
-        /*$products = ProductDetails::where('material_id', $id)->get();
-        foreach($products as $product)
+        // remove shipping_id from order table
+        $orders = Order::where('shipping_id', $id)->get();
+        foreach($orders as $order)
         {
             // SET NULL
-            $product->material_id = null;
-            $product->save();
+            $order->shipping_id = null;
+            $order->save();
         }
-        $material = Material::find($id);
-        $material->delete();*/
+        $shipping = Shipping::find($id);
+        $shipping->delete();
         return redirect('/admin/shippings');
     }
 

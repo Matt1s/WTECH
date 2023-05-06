@@ -15,7 +15,7 @@ class AdminMaterialController extends Controller
         $materials = Material::all();
 
         
-        return view('adminmaterials', ['materials' => $materials]);
+        return view('admin-materials', ['materials' => $materials]);
     }
 
     public function delete($id)
