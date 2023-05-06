@@ -54,12 +54,26 @@
             </table>
             <h4 class="mt-5">Product gallery</h4>
             <div class="product-gallery">
+                <form action="/admin/product/{{ $product->id }}/gallery/add" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <input type="file" name="images[]" id="gallery" multiple required accept=".jpg, .jpeg, .png, .gif, .bmp, .svg, .webp, .avif"/>
+                    <button class="btn btn-primary" type="submit">Upload</button>
+                </form>
+                @php
+                    $index = 0;
+                @endphp
                 @foreach($product->gallery?->image_path as $image)
-                <div class="product-gallery-image">
-                    <img src="{{ $image }}"/>
-                    <a href="#" class="btn btn-danger my-4">Delete</a>
-                </div>
+                    <div class="product-gallery-image">
+                        <img src="{{ asset($image) }}"/>
+                        <a href="/admin/product/{{ $product->id }}/gallery/delete/{{ $index }}" class="btn btn-danger my-4">Delete</a>
+                    </div>
+                    @php
+                        $index++;
+                    @endphp
                 @endforeach
+                @php
+                    $index = 0;
+                @endphp
             </div>
             <h4 class="mt-5">Product variations</h4>
             <table>
