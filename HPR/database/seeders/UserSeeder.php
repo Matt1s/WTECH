@@ -16,10 +16,10 @@ class UserSeeder extends Seeder
                 'password' => Hash::make('12345678'),
                 'role' => '1',
             ]);
-        }
         $user = User::create([
             'email' => 'ahoj@gmail.com',
             'password' => Hash::make('123456789'),
             'role' => '1'
         ]);
+    }
 }

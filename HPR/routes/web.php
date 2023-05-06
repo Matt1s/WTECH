@@ -72,18 +72,18 @@ Route::get('/admin/payments', [AdminPaymentController::class, 'getPayment'])->mi
 Route::get('/admin/payment/{id}/delete', [AdminPaymentController::class, 'delete'])->middleware(['checkRole']);
 Route::post('/admin/payment/add', [AdminPaymentController::class, 'add'])->middleware(['checkRole']);
 
-Route::get('/admin/products', [AdminProductController::class, 'getProducts'])->middleware(['auth']);
-Route::get('/admin/product/{id}/delete', [AdminProductController::class, 'delete'])->middleware(['auth']);
-Route::get('/admin/product/{id}/edit', [AdminProductController::class, 'edit'])->middleware(['auth']);
-Route::post('/admin/product/{id}/save', [AdminProductController::class, 'save'])->middleware(['auth']);
-Route::post('/admin/product/add', [AdminProductController::class, 'add'])->middleware(['auth']);
+Route::get('/admin/products', [AdminProductController::class, 'getProducts'])->middleware(['checkRole']);
+Route::get('/admin/product/{id}/delete', [AdminProductController::class, 'delete'])->middleware(['checkRole']);
+Route::get('/admin/product/{id}/edit', [AdminProductController::class, 'edit'])->middleware(['checkRole']);
+Route::post('/admin/product/{id}/save', [AdminProductController::class, 'save'])->middleware(['checkRole']);
+Route::post('/admin/product/add', [AdminProductController::class, 'add'])->middleware(['checkRole']);
 
 
-Route::post('/admin/variation/{id}/save', [AdminProductController::class, 'saveVariation'])->middleware(['auth']);
-Route::get('/admin/variation/{id}/delete', [AdminProductController::class, 'deleteVariation'])->middleware(['auth']);
-Route::post('/admin/product/{id}/variation/add', [AdminProductController::class, 'addVariation'])->middleware(['auth']);
-Route::post('/admin/product/{id}/gallery/add', [AdminProductController::class, 'addGallery'])->middleware(['auth']);
-Route::get('/admin/product/{id}/gallery/delete/{index}', [AdminProductController::class, 'removeImage'])->middleware(['auth']);
+Route::post('/admin/variation/{id}/save', [AdminProductController::class, 'saveVariation'])->middleware(['checkRole']);
+Route::get('/admin/variation/{id}/delete', [AdminProductController::class, 'deleteVariation'])->middleware(['checkRole']);
+Route::post('/admin/product/{id}/variation/add', [AdminProductController::class, 'addVariation'])->middleware(['checkRole']);
+Route::post('/admin/product/{id}/gallery/add', [AdminProductController::class, 'addGallery'])->middleware(['checkRole']);
+Route::get('/admin/product/{id}/gallery/delete/{index}', [AdminProductController::class, 'removeImage'])->middleware(['checkRole']);
 
 
 
