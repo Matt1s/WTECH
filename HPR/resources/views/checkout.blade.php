@@ -37,9 +37,9 @@
                     class="d-flex justify-content-between align-items-center cart-summary-price"
                     >
                     @if ($i == 0)
-                        <input type="radio" name="shipping" id="courier" checked/>
+                        <input type="radio" name="shipping" id="courier" value="{{$shippings[$i]->id}}" checked/>
                     @else
-                        <input type="radio" name="shipping" id="courier" />
+                        <input type="radio" name="shipping" id="courier" value="{{$shippings[$i]->id}}"/>
                     @endif
                     <label for="shipping">{{$shippings[$i]->name}}</label>
                     <small class="text-muted">{{$shippings[$i]->price}}€</small>
@@ -56,9 +56,9 @@
                 class="d-flex justify-content-between align-items-center cart-summary-price"
             >
                 @if ($i == 0)
-                    <input type="radio" name="payment" id="card" checked/>
+                    <input type="radio" name="payment" id="card" value="{{$payments[$i]->id}}" checked/>
                 @else
-                <input type="radio" name="payment" id="card" />
+                <input type="radio" name="payment" id="card" value="{{$payments[$i]->id}}"/>
                 @endif
                 <label for="shipping">{{$payments[$i]->name}}</label>
                 <small class="text-muted">+{{$payments[$i]->price}}€</small>
