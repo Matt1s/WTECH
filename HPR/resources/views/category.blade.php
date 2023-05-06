@@ -6,16 +6,6 @@
 <div class="container-fluid row my-5 category-container">
             <div class="col-lg-3 col-xl-2 filter" id="filter">
                 <div class="filter-group">
-                    <p>CENA</p>
-                    <!-- slider input range 2 dots -->
-                    <!-- https://stackoverflow.com/questions/4753946/html-slider-with-two-inputs-possible -->
-                    <section class="range-slider price">
-                        <span class="rangeValues">{{$min_price}}</span>
-                        <input value="<?php $min_price ?>" min="<?php $min_price ?>" max="<?php $max_price ?>" step="10" type="range">
-                        <input value="<?php $max_price ?>" min="<?php $min_price ?>" max="<?php $max_price ?>" step="10" type="range">
-                    </section>
-                </div>
-                <div class="filter-group">
                     <p>MATERIÁL</p>
                     <!-- checkboxes 2 columns 3 rows -->
                     <div class="filter-checkboxes">
@@ -39,20 +29,12 @@
                         @endforeach
                     </div>
                 </div>
-                <div class="filter-group">
-                    <p>VEĽKOSŤ</p>
-                    <section class="range-slider size">
-                        <span class="rangeValues">{{ $min_size }} - {{ $max_size }}</span>
-                        <input value="<?php $min_size ?>" min="<?php $min_size ?>" max="<?php $max_size ?>" type="range">
-                        <input value="<?php $max_size ?>" min="<?php $min_size ?>" max="<?php $max_size ?>" type="range">
-                    </section>
-                </div>
             </div>
 
             <div class="col-lg-9 col-xl-10 row category-contents ms-ml-2">
                 <div class="row my-2 w-100 p-0">
                     <div class="col-sm-12 col-xl-8 p-0 ps-lg-3">
-                        <h1 class="fw-bold display-3">{{ $category->name }}</h1>
+                        <h1 class="fw-bold display-3">{{ $category}}</h1>
                         <!--p>TU BY MAL BYT DESCRIPTION ALE NIE JE V MODELI</p-->
                             
                     </div>
@@ -64,7 +46,6 @@
                             </div>
                             <select class="custom-select" name="order" onchange="addFilter('order', this.value)">
                                 <option selected value="popularity">popularita</option>
-                                <option value="newest">novinky</option>
                                 <option value="cheapest">najlacnejšie</option>
                                 <option value="most-expensive">najdrahšie</option>
                             </select>

@@ -24,7 +24,7 @@ class CreateOrderTable extends Migration
             $table->string('name');
             $table->string('lastname');
             $table->string('email');
-            $table->integer('phone_number');
+            $table->text('phone_number');
         });
     }
 
