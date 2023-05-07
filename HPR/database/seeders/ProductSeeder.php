@@ -18,7 +18,7 @@ class ProductSeeder extends Seeder
             $product = Product::create([
                 'price' => $faker->randomFloat(2, 10, 100),
                 'product_details_id' => ProductDetails::inRandomOrder()->first()->id,
-                'size' => $faker->randomFloat(2, 0.5, 5),
+                'size' => $faker->numberBetween(10, 50),
                 'state' => $faker->numberBetween(0, 1),
                 'quantity' => $faker->numberBetween(10, 50),
             ]);
