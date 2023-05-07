@@ -14,15 +14,19 @@ class CategorySeeder extends Seeder
 
         // Create subcategories for Men category
         Category::create([
-            'name' => 'Bracelets',
+            'name' => 'Watches',
             'parent_category_id' => $menCategory->id,
         ]);
         Category::create([
-            'name' => 'Necklaces',
+            'name' => 'Chains',
             'parent_category_id' => $menCategory->id,
         ]);
         Category::create([
             'name' => 'Rings',
+            'parent_category_id' => $menCategory->id,
+        ]);
+        Category::create([
+            'name' => 'Wallets',
             'parent_category_id' => $menCategory->id,
         ]);
 
@@ -40,7 +44,7 @@ class CategorySeeder extends Seeder
             'parent_category_id' => $womenCategory->id,
         ]);
         Category::create([
-            'name' => 'Rings',
+            'name' => 'Peircings',
             'parent_category_id' => $womenCategory->id,
         ]);
     }

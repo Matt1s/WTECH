@@ -55,7 +55,7 @@
                 <div class="products-grid ps-lg-3">
                     @foreach ($products as $product)
                         <div class="product">
-                          	<img src="..\images\products\product.png" alt="Produkt">
+                          	<img src="{{ asset($product['image']) }}" alt="Produkt">
                            
 							<a href="http://127.0.0.1:8000/product/{{$product['id']}}" class="text-decoration-none text-black">
                                 <div class="product-description">
