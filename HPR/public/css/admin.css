@@ -159,6 +159,10 @@ table img {
     object-fit: cover;
 }
 
+.table-orders * {
+    font-size: 0.6rem;
+}
+
 h1+a {
     display: flex !important;
     align-items: center;
