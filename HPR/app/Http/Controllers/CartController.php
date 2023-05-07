@@ -8,6 +8,8 @@ use App\Models\Product;
 use App\Models\ProductDetails;
 use App\Models\OrderProduct;
 use App\Models\Order;
+use App\Models\Gallery;
+
 
 
 class CartController extends Controller
@@ -64,6 +66,24 @@ class CartController extends Controller
         
         //find productid in order products
         $ordered_products = OrderProduct::where('order_id', $order->id)->where('product_id', $productId)->get();
+        
+
+        // edit this so it will be in $ordered_products for each product
+        foreach($ordered_products as $ordered_product){
+            $gallery = Gallery::where('product_details_id', $product->product_details_id)->get();
+            $image_path = $gallery[0]->image_path;
+            echo $image_path."<br>";
+            $ordered_product->image_path = $image_path;
+            $ordered_product->save();
+        }
+        
+        // find image_path[0] from product_details with id = $productId
+
+        // add this to $ordered_products to each product
+        
+
+
+
         
         
         if(count($ordered_products) > 0){

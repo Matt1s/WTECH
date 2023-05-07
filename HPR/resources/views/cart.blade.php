@@ -14,11 +14,7 @@
 
           @for ($i = 0; $i < count($ordered_products_info); $i++)
 
-          <img
-            src="{{asset($ordered_products_details[$i]->gallery->image_path[0])}}"
-            alt="Produkt"
-            class="cart-image"
-          />
+          <div></div>
           <div>
             <h6>Názov produktu</h6>
             <p class="text-uppercase cart-product-name">
