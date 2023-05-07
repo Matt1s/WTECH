@@ -34,6 +34,10 @@
   border-radius: 20px;
 }
 
+.banners .swiper-slide img {
+  border-radius: 20px;
+}
+
 .product {
   border-top-left-radius: 7px;
   height: fit-content;

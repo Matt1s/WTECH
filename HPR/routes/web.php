@@ -16,6 +16,7 @@ use App\Http\Controllers\IndexController;
 use App\Http\Controllers\AdminProductController;
 use App\Http\Controllers\AdminOrderController;
 use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\AdminBannerController;
 
 /*
 |--------------------------------------------------------------------------
@@ -53,7 +54,7 @@ Route::get('/thankyou', function () {
     return view('thankyou');
 })->name('thankyou');
 
-Route::get('/admin', [AdminDashboardController::class, 'index'])->middleware(['checkRole'])->name('admin');
+Route::get('/admin', [AdminProductController::class, 'getProducts'])->middleware(['checkRole']);
 
 Route::get('/admin/categories', [AdminCategoryController::class, 'getCategories'])->middleware(['checkRole']);
 Route::get('/admin/category/{id}/delete', [AdminCategoryController::class, 'delete'])->middleware(['checkRole']);
@@ -93,6 +94,10 @@ Route::post('/admin/user/{id}/change', [AdminUserController::class, 'changeRole'
 Route::get('/admin/user/{id}/delete', [AdminUserController::class, 'deleteUser'])->middleware(['checkRole']);
 
 Route::get('/admin/orders', [AdminOrderController::class, 'getOrders'])->middleware(['checkRole']);
+
+Route::get('/admin/banners', [AdminBannerController::class, 'getBanners'])->middleware(['checkRole']);
+Route::get('/admin/banners/{index}/remove', [AdminBannerController::class, 'removeBanner'])->middleware(['checkRole']);
+Route::post('/admin/banners/add', [AdminBannerController::class, 'addBanner'])->middleware(['checkRole']);
 
 
 
