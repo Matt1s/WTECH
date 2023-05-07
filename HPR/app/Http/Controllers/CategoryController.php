@@ -133,8 +133,13 @@ class CategoryController extends Controller
                 ->selectRaw('MIN(price) as min_price, product_details_id')
                 ->orderBy('min_price', 'desc')
                 ->paginate($per_page, ['*'], 'page', $page);
+            } else {
+                $products = Product::whereIn('product_details_id', $product_details_ids)
+                ->groupBy('product_details_id')
+                ->selectRaw('MIN(price) as min_price, product_details_id')
+                ->paginate($per_page, ['*'], 'page', $page);
             }
-        }
+        } 
         else{
             $products = Product::whereIn('product_details_id', $product_details_ids)
                    ->groupBy('product_details_id')
@@ -142,11 +147,6 @@ class CategoryController extends Controller
                    ->paginate($per_page, ['*'], 'page', $page);
         }
 
-
-        // TODO: sort by POPULARITY, NEWEST
-
-
-        // TODO: Merge this with the code above, where category is being selected
         $products_display_ready = array();
 
 
@@ -372,6 +372,11 @@ class CategoryController extends Controller
                 ->groupBy('product_details_id')
                 ->selectRaw('MIN(price) as min_price, product_details_id')
                 ->orderBy('min_price', 'desc')
+                ->paginate($per_page, ['*'], 'page', $page);
+            } else {
+                $products = Product::whereIn('product_details_id', $product_details_ids)
+                ->groupBy('product_details_id')
+                ->selectRaw('MIN(price) as min_price, product_details_id')
                 ->paginate($per_page, ['*'], 'page', $page);
             }
         }

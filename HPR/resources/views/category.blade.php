@@ -42,10 +42,10 @@
                         <!-- SORT -->
                         <div class="input-group mb-3">
                             <div class="input-group-prepend">
-                            <button class="btn btn-outline-secondary" type="button">Zoradiť podľa</button>
+                            <p class="m-0" style="padding-right: 1rem;">Zoradiť podľa</p>
                             </div>
                             <select class="custom-select" name="order" onchange="addFilter('order', this.value)">
-                                <option selected value="popularity">popularita</option>
+                                <option selected value="default">pôvodné</option>
                                 <option value="cheapest">najlacnejšie</option>
                                 <option value="most-expensive">najdrahšie</option>
                             </select>
@@ -163,6 +163,12 @@
                             }
                         }
                     }
+                }
+
+                if(url.split("order=")[1] != undefined){
+                    var order = url.split("order=")[1].split("&")[0];
+                    var select = document.querySelector("select[name=order]");
+                    select.value = order;
                 }
 
                 // Initialize Sliders
