@@ -45,7 +45,53 @@
                   <a class="link-dark" href="{{ route('register') }}">Zaregistrujte sa</a>
                 </small>
             </div>
+            <div>
+               <input type="hidden" name="cart" id="input-cart" value="hulakm" >       
+            </div>
         </form>
+    
     </x-auth-card>
 </x-guest-layout>
 
+
+            <script>
+                 createLocalCart();
+                 var cart = JSON.parse(localStorage.getItem("cart"));
+                 let cartHTML = document.getElementById("input-cart");
+                 //console log cartHTML value   
+                
+                    cartHTML.value = JSON.stringify(cart);
+
+                //  console.log(cart, typeof cart, typeof JSON.stringify(cart));
+            </script>
+
+
+
+<!-- <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+
+    // document.getElementById('login').addEventListener('click', syncCart )
+    
+    async function syncCart(){
+        const logged = <?php echo json_encode(auth()->check()); ?>;
+
+        //get cart from local storage
+        let cart = JSON.parse(localStorage.getItem('cart'));
+
+
+        axios.post('/syncCart', {
+            // Pass any data you want to send to the server
+            productId: Number(product_id),
+            size: Number(size),
+            quantity: Number(quantity)
+            })
+            .then(function (response) {
+                // Handle the response here
+                console.log(response);
+            })
+
+
+    };
+
+
+</script> -->

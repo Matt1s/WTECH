@@ -68,10 +68,10 @@
                                             <li>{{ $products[$i]['size'] }}</li>
                                         @endif
                                     @endfor
-                                    
-                                
-
                                 </ul>
+                                @for ($i = 0; $i < count($products); $i++)
+                                       <p class="product-id"  style="display:none">{{ $products[$i]['id'] }}</p>
+                                @endfor
                             </div>
                         </div>
 
@@ -217,6 +217,9 @@
             function addToCart(product_id, size, quantity) {
             
             console.log( product_id,  size, quantity)
+
+            const logged = <?php echo json_encode(auth()->check()); ?>;
+
             axios.post('/add-to-cart', {
             // Pass any data you want to send to the server
             productId: Number(product_id),
@@ -229,16 +232,15 @@
             if(response.data.success == true){
                 alert("Produkt bol pridaný do košíka");
 
-                const product = response.data.product;
-                const product_details = response.data.product_details;
-                const token = localStorage.getItem('token');
+                if(!logged){
 
-                if(product == null || product_details == null || token == null){
-                    alert("Produkt sa nepodarilo pridať do košíka");
-                    return;
+                    const product = response.data.product;
+                    const product_details = response.data.product_details;
+                    const token = localStorage.getItem('token');
+                    
+                    const item = [token,product,product_details,quantity]
+                    addToLocalCart(item);
                 }
-                const item = [token,product,product_details,quantity]
-                addToLocalCart(item);
 
 
             }

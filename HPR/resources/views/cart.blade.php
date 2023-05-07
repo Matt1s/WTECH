@@ -44,9 +44,9 @@
             <h6>Množstvo</h6>
             <div class="input-group mb-3">
               <button
-                class="btn btn-outline-secondary"
+                class="btn btn-outline-secondary minus-button"
                 type="button"
-                id="quantity-minus"
+                id="quantity-minus-{{$products[$i]->id}}"
               >
                 -
               </button>
@@ -55,18 +55,19 @@
                 class="form-control text-center"
                 value="{{$ordered_products_info[$i]->quantity}}"
                 id="quantity-input"
+                readonly
               />
               <button
-                class="btn btn-outline-secondary"
+                class="btn btn-outline-secondary plus-button"
                 type="button"
-                id="quantity-plus"
+                id="quantity-plus-{{$products[$i]->id}}"
               >
                 +
               </button>
             </div>
           </div>
 
-          <ion-icon name="close-outline" class="cart-delete-icon"></ion-icon>
+          <ion-icon name="close-outline" class="cart-delete-icon" id='delete-product-{{$products[$i]->id}}'></ion-icon>
          @endfor
         </div>
         
@@ -119,27 +120,108 @@
 
 
 <script>
+
+ 
+
   document.querySelectorAll(".quantity-picker button").forEach((item) => {
-    item.addEventListener("click", (event) => {
+    item.addEventListener("click", async (event) => {
+
+      const logged = <?php echo json_encode(auth()->check()); ?>;
+
       // get value of quantity input
       let quantity = document.querySelectorAll("#quantity-input");
-      let minusButtons = document.querySelectorAll("#quantity-minus");
-      let plusButtons = document.querySelectorAll("#quantity-plus");
+      let minusButtons = document.querySelectorAll(".minus-button");
+      let plusButtons = document.querySelectorAll(".plus-button");
 
+      const productId = item.id.split("-")[2];
       // incrase or decrease value of quantity input by 1 based on button clicked
-      if (event.target === minusButtons[0] && quantity[0].value > 1) {
-        quantity[0].value = parseInt(quantity[0].value) - 1;
-      } else if (event.target === plusButtons[0]) {
-        quantity[0].value = parseInt(quantity[0].value) + 1;
-      } else if (event.target === minusButtons[1] && quantity[1].value > 1) {
-        quantity[1].value = parseInt(quantity[1].value) - 1;
-      } else if (event.target === plusButtons[1]) {
-        quantity[1].value = parseInt(quantity[1].value) + 1;
-      } else if (event.target === minusButtons[2] && quantity[2].value > 1) {
-        quantity[2].value = parseInt(quantity[2].value) - 1;
-      } else if (event.target === plusButtons[2]) {
-        quantity[2].value = parseInt(quantity[2].value) + 1;
+      for(var i = 0; i < minusButtons.length; i++) {
+      
+        if (event.target === minusButtons[i] && quantity[i].value > 1) {
+          quantity[i].value = parseInt(quantity[i].value) - 1;
+       
+          
+          await axios.post('/cart/update',
+            {
+                productId: productId,
+                quantity: quantity[i].value
+            }
+            ).then(function (response) {
+                console.log(response.data.success);
+            
+              if(!logged && response.data.success){
+                console.log("logged out");
+                updateLocalProduct(productId, quantity[i].value);
+                const cart = JSON.parse(localStorage.getItem('cart'));
+              axios.post('/cart/guest',
+              {
+                  cart: cart
+            }
+            ).then(function (response) {
+                    console.log(response.data);
+                    var queryString = '?data=' + JSON.stringify(response.data);
+                      window.location.href = '/cart' + queryString;
+                
+            }).catch(function (error) {
+                console.log(error);
+                alert("Something went wrong")
+            });        
+
+            }
+
+            window.location.reload();
+            }).catch(function (error) {
+                console.log(error);
+                alert("Something went wrong")
+            });
+          
+
+
+        } else if (event.target === plusButtons[i]) {
+          quantity[i].value = parseInt(quantity[i].value) + 1;
+         
+            
+         await axios.post('/cart/update',
+            {
+                productId: productId,
+                quantity: quantity[i].value
+            }
+            ).then(function (response) {
+                console.log(response.data.success);
+            
+              if(!logged && response.data.success){
+                console.log("logged out");
+                updateLocalProduct(productId, quantity[i].value);
+                const cart = JSON.parse(localStorage.getItem('cart'));
+              axios.post('/cart/guest',
+              {
+                  cart: cart
+            }
+            ).then(function (response) {
+                    console.log(response.data);
+                    var queryString = '?data=' + JSON.stringify(response.data);
+                      window.location.href = '/cart' + queryString;
+                
+            }).catch(function (error) {
+                console.log(error);
+                alert("Something went wrong")
+            });        
+
+            }
+
+            window.location.reload();
+            }).catch(function (error) {
+                console.log(error);
+                alert("Something went wrong")
+            });
+          
+  
+        }
       }
+
+
+
+
     });
   });
 
@@ -152,13 +234,24 @@
     console.log(logged);
 
     if(logged){
+
+     const number_products = <?php echo count($ordered_products_info) ?>;
+      if(number_products == 0){
+        alert("Cart is empty");
+        return;
+      }
       window.location.href = '{{ route('checkout') }}';
       return;
+      
     }
     
     const cart = JSON.parse(localStorage.getItem('cart'));
 
-         
+    if(cart.length == 0){
+      alert("Cart is empty");
+      return;
+    }
+    
     axios.post('/cart/guest',
     {
         cart: cart
@@ -172,9 +265,65 @@
         alert("Something went wrong")
     }); 
 
-
-    
   }
+
+    // document.getElementById("delete-product").addEventListener("click", deleteProduct); 
+var icons = document.querySelectorAll(".cart-delete-icon");
+for (var i = 0; i < icons.length; i++) {
+
+  icons[i].addEventListener("click", deleteProduct);
+    
+}
+
+
+function deleteProduct(event){
+
+    // get the ID of the product from the icon ID
+    var productId = this.id.split("-")[2];
+    console.log("Deleting product with ID:", productId);
+    // delete the product from the cart or do other actions
+
+    const logged = <?php echo json_encode(auth()->check()); ?>;
+    console.log(logged);
+
+    if(logged){
+     
+    axios.post('/cart/delete',
+    {
+        productId: productId
+    }
+    ).then(function (response) {
+        console.log(response);
+        window.location.reload();
+    }).catch(function (error) {
+        console.log(error);
+        alert("Something went wrong")
+       
+    });
+    }
+    else{
+
+      removeLocalProduct(productId);
+      const cart = JSON.parse(localStorage.getItem('cart'));
+      axios.post('/cart/guest',
+            {
+                cart: cart
+            }
+            ).then(function (response) {
+                    console.log(response.data);
+                    var queryString = '?data=' + JSON.stringify(response.data);
+                      window.location.href = '/cart' + queryString;
+                
+            }).catch(function (error) {
+                console.log(error);
+                alert("Something went wrong")
+            });        
+
+     
+    }
+  
+}
+
 
 
 </script>

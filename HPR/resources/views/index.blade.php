@@ -66,6 +66,11 @@
             @endforeach
         </div>
         </div>  
+
+        @if (session('delete'))
+    <p>{{ session('delete') }}</p>
+@endif
+
     </div>
     </div>
     <!-- Swiper JS -->

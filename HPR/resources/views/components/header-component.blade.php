@@ -139,12 +139,17 @@
             const logged = <?php echo json_encode(auth()->check()); ?>;
             console.log(logged);
             
-            const cart = JSON.parse(localStorage.getItem('cart'));
 
+            const cart = JSON.parse(localStorage.getItem('cart'));
             if(logged){
                 window.location.href = "/cart";
                 return;
             }
+            if (cart == null || cart.length == 0){
+                alert("Cart is empty");
+                return;
+            }
+
             
             console.log("testik");  
             console.log(cart);

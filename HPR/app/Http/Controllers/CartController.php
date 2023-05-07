@@ -134,7 +134,7 @@ class CartController extends Controller
 
         $my_orders = $my_orders[0];
 
-        $ordered_products = OrderProduct::where('order_id', $my_orders->id)->get();
+        $ordered_products = OrderProduct::where('order_id', $my_orders->id)->orderBy('id')->get();
 
         $ordered_products_details = array();
         $products = array();
@@ -155,10 +155,7 @@ class CartController extends Controller
             // echo $product_details;
         }
         
-        // echo $ordered_products;
-
-        // echo "TOTAL PRICE: ";
-        // echo $total_price;
+     
         
         $price_not_dph = number_format($total_price * 0.8,2);
         $dph = number_format($total_price * 0.2,2);
@@ -224,7 +221,88 @@ class CartController extends Controller
         );
 
     }
+    
 
+    public function deleteFromCart(Request $request)
+    {
+        // Retrieve the data from the request
+        $productId = $request->input('productId');
+     
+        // get quantity from product with id = $productId
+        $product = Product::where('id', $productId)->first();
+
+
+        // if(!auth()->check())
+        // {
+        //     return response()->json(['success' => true, 'message' => 'Item deleted from cart',
+        //     'product' => $product,
+        //     'product_details' => $product_details,
+        // ]);  
+        // }
+
+        $my_orders = Order::where('user_id', auth()->user()->id)->where('state', 0)->get();
+
+        if(count($my_orders) == 0){
+            return response()->json(['success' => false, 'message' => 'Item not found in cart']);
+        }
+
+        $my_orders = $my_orders[0];
+
+        $ordered_products = OrderProduct::where('order_id', $my_orders->id)->where('product_id', $productId)->get();
+
+        if(count($ordered_products) == 0){
+            return response()->json(['success' => false, 'message' => 'Item not found in cart']);
+        }
+
+        $ordered_product = $ordered_products[0];
+
+        $ordered_product->delete();
+
+        
+        return response()->json(['success' => true, 'message' => 'Item deleted from cart']);
+    }
+
+    public function updateCart(Request $request)
+    {
+        // Retrieve the data from the request
+        $productId = $request->input('productId');
+        $quantity = $request->input('quantity');
+
+     
+        // get quantity from product with id = $productId
+        $product = Product::where('id', $productId)->first();
+
+        if($product->quantity < $quantity){
+            return response()->json(['success' => false, 'message' => 'Not enough products in stock']);
+        }
+
+        if(!auth()->check())
+        {
+            return response()->json(['success' => true, 'message' => 'Item updated in cart']);  
+        }
+
+        $my_orders = Order::where('user_id', auth()->user()->id)->where('state', 0)->get();
+
+        if(count($my_orders) == 0){
+            return response()->json(['success' => false, 'message' => 'Item not found in cart']);
+        }
+
+        $my_orders = $my_orders[0];
+
+        $ordered_products = OrderProduct::where('order_id', $my_orders->id)->where('product_id', $productId)->get();
+
+        if(count($ordered_products) == 0){
+            return response()->json(['success' => false, 'message' => 'Item not found in cart']);
+        }
+
+        $ordered_product = $ordered_products[0];
+
+        $ordered_product->quantity = $quantity;
+        $ordered_product->save();
+
+        
+        return response()->json(['success' => true, 'message' => 'Item updated in cart']);
+    }
 
 
 }

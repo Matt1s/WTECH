@@ -46,6 +46,8 @@ Route::get('/product/{product_details_id}', [ProductController::class, 'index'])
 Route::get('/cart', [CartController::class, "getCart"]);
 Route::post('/cart/guest', [CartController::class, "getCartGuest"]);
 Route::post('/add-to-cart', [CartController::class, 'addToCart']);
+Route::post('/cart/delete', [CartController::class, 'deleteFromCart']);
+Route::post('/cart/update', [CartController::class, 'updateCart']);
 
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
 Route::post('/checkout', [CheckoutController::class, 'save'])->name('finish_checkout');
