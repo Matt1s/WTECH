@@ -36,12 +36,12 @@
                 <input id="password_confirmation" class="mt-1 p-1 rounded border border-dark" type="password" name="password_confirmation" style="font-family: FontAwesome, montserrat" placeholder='&#xf023  potvrdenie hesla' required />
             </div>
 
-                <button class="d-flex mt-1 text-uppercase fw-bold btn btn-dark justify-content-between" type="submit">
+                <button class="d-flex mt-1 text-uppercase fw-bold btn btn-dark justify-content-between w-100 mt-4" type="submit">
                 Registrovať
                 <img src="./images/icons/chevron-right-figma.svg" alt="arrow right" class="img-fluid" />
                 </button>
 
-                <small class="d-flex justify-content-center mt-2 text-center">
+                <small class="d-flex justify-content-center mt-4 text-center">
                   
                   Už máte účet?&nbsp;
                   <a class="link-dark" href="{{ route('login') }}">Prihláste sa</a>

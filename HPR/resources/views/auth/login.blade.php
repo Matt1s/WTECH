@@ -10,7 +10,7 @@
             @csrf
             
             <div class="d-flex flex-column">
-            <h4 class="fw-bold">Prihlásenie</h4>
+            <h4 class="fw-bold mb-4">Prihlásenie</h4>
 
             <!-- Email Address -->
             <div>
@@ -33,13 +33,13 @@
             </div>
 
             <div class="flex items-center justify-end mt-4">
-            <button class="d-flex mt-1 text-uppercase fw-bold btn btn-dark justify-content-between" id="login" type="submit"> Prihlásiť sa 
+            <button class="d-flex mt-1 text-uppercase fw-bold btn btn-dark justify-content-between w-100" id="login" type="submit"> Prihlásiť sa 
                 <img src="./images/icons/chevron-right-figma.svg" alt="arrow right" class="img-fluid" />
                 </button>
 
             </div>
 
-            <small class="d-flex justify-content-center mt-2 text-center">
+            <small class="d-flex justify-content-center mt-4">
                   
                   Ešte nemáš účet?&nbsp;
                   <a class="link-dark" href="{{ route('register') }}">Zaregistrujte sa</a>
