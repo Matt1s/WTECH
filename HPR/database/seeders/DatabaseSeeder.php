@@ -9,6 +9,7 @@ use App\Models\Material;
 use App\Models\Gallery;
 use App\Models\ProductDetails;
 use App\Models\Product;
+use App\Models\Banners;
 
 use Illuminate\Support\Facades\DB;
 
@@ -22,6 +23,8 @@ use Database\Seeders\AddressSeeder;
 use Database\Seeders\PaymentSeeder;
 use Database\Seeders\ShippingSeeder;
 use Database\Seeders\UserSeeder;
+use Database\Seeders\BannersSeeder;
+
 
 
 class DatabaseSeeder extends Seeder
@@ -43,7 +46,8 @@ class DatabaseSeeder extends Seeder
             AddressSeeder::class,
             PaymentSeeder::class,
             ShippingSeeder::class,
-            UserSeeder::class
+            UserSeeder::class,
+            BannersSeeder::class,
         ]);
     }
 }
