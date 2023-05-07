@@ -306,6 +306,11 @@
                         newUrl = newUrl.substring(0, newUrl.length - 1);
                     }
 
+                    // if there is nothing after & in URL, remove &
+                    if(newUrl[newUrl.length - 1] == "&"){
+                        newUrl = newUrl.substring(0, newUrl.length - 1);
+                    }
+
                     return newUrl;
                 }
             }
