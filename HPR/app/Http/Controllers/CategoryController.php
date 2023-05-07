@@ -397,7 +397,7 @@ class CategoryController extends Controller
                 'name' => $product_details->name,
                 'description' => $product_details->description,
                 'price' => $products[$i]->min_price,
-                'image' => $products[$i]->gallery_id,
+                'image' => $product_details->gallery->image_path[0]
             );
             array_push($products_display_ready, $product);
         }
