@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductDetails;
+use App\Models\Banners;
 
 class IndexController extends Controller
 {
@@ -46,7 +47,8 @@ class IndexController extends Controller
             );
             array_push($products_display_ready, $product);
         }
-        
-        return view('index', ['categoryMan' => $this->categoryMan, 'categoryWoman' => $this->categoryWoman, 'products' => $products_display_ready]);
+
+        $banners = Banners::first();
+        return view('index', ['categoryMan' => $this->categoryMan, 'categoryWoman' => $this->categoryWoman, 'products' => $products_display_ready, 'banners' => $banners->image_path]);
     }
 }
