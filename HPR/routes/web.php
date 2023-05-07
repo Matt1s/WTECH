@@ -14,6 +14,8 @@ use App\Http\Controllers\AdminShippingController;
 use App\Http\Controllers\AdminPaymentController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\AdminProductController;
+use App\Http\Controllers\AdminOrderController;
+use App\Http\Controllers\AdminUserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -68,7 +70,7 @@ Route::get('/admin/shippings', [AdminShippingController::class, 'getShippings'])
 Route::get('/admin/shipping/{id}/delete', [AdminShippingController::class, 'delete'])->middleware(['checkRole']);
 Route::post('/admin/shipping/add', [AdminShippingController::class, 'add'])->middleware(['checkRole']);
 
-Route::get('/admin/payments', [AdminPaymentController::class, 'getPayment'])->middleware(['checkRole']);
+Route::get('/admin/payments', [AdminPaymentController::class, 'getPayments'])->middleware(['checkRole']);
 Route::get('/admin/payment/{id}/delete', [AdminPaymentController::class, 'delete'])->middleware(['checkRole']);
 Route::post('/admin/payment/add', [AdminPaymentController::class, 'add'])->middleware(['checkRole']);
 
@@ -84,6 +86,13 @@ Route::get('/admin/variation/{id}/delete', [AdminProductController::class, 'dele
 Route::post('/admin/product/{id}/variation/add', [AdminProductController::class, 'addVariation'])->middleware(['checkRole']);
 Route::post('/admin/product/{id}/gallery/add', [AdminProductController::class, 'addGallery'])->middleware(['checkRole']);
 Route::get('/admin/product/{id}/gallery/delete/{index}', [AdminProductController::class, 'removeImage'])->middleware(['checkRole']);
+
+Route::get('/admin/users', [AdminUserController::class, 'getUsers'])->middleware(['checkRole']);
+Route::post('/admin/user/{id}/change', [AdminUserController::class, 'changeRole'])->middleware(['checkRole']);
+Route::get('/admin/user/{id}/delete', [AdminUserController::class, 'deleteUser'])->middleware(['checkRole']);
+
+Route::get('/admin/orders', [AdminOrderController::class, 'getOrders'])->middleware(['checkRole']);
+
 
 
 
