@@ -143,6 +143,7 @@
 
             if(logged){
                 window.location.href = "/cart";
+                return;
             }
             
             console.log("testik");  
@@ -159,7 +160,7 @@
                 
             }).catch(function (error) {
                 console.log(error);
-                aler("Something went wrong")
+                alert("Something went wrong")
             });        
         }
 

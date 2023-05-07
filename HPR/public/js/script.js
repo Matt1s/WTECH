@@ -29,3 +29,7 @@ function addToLocalCart(item) {
     cartObj.push(item);
     localStorage.setItem("cart", JSON.stringify(cartObj));
 }
+
+function removeFromLocalCart() {
+    localStorage.removeItem("cart");
+}
