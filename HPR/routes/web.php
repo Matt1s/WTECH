@@ -96,10 +96,14 @@ Route::post('/admin/user/{id}/change', [AdminUserController::class, 'changeRole'
 Route::get('/admin/user/{id}/delete', [AdminUserController::class, 'deleteUser'])->middleware(['checkRole']);
 
 Route::get('/admin/orders', [AdminOrderController::class, 'getOrders'])->middleware(['checkRole']);
+Route::get('/admin/orders/{id}/delete', [AdminOrderController::class, 'deleteOrder'])->middleware(['checkRole']);
+Route::post('/admin/orders/{id}/edit', [AdminOrderController::class, 'editOrder'])->middleware(['checkRole']);
 
 Route::get('/admin/banners', [AdminBannerController::class, 'getBanners'])->middleware(['checkRole']);
 Route::get('/admin/banners/{index}/remove', [AdminBannerController::class, 'removeBanner'])->middleware(['checkRole']);
 Route::post('/admin/banners/add', [AdminBannerController::class, 'addBanner'])->middleware(['checkRole']);
+
+
 
 
 

@@ -15,7 +15,7 @@
           @for ($i = 0; $i < count($ordered_products_info); $i++)
 
           <img
-            src="./images/products/product.png"
+            src="{{asset($ordered_products_details[$i]->gallery->image_path[0])}}"
             alt="Produkt"
             class="cart-image"
           />
