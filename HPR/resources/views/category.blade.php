@@ -217,7 +217,14 @@
                         var urlSplit = url.split("order=");
                         var urlParams = urlSplit[1].split("&");
                         if(urlParams[1] != undefined){
-                            urlParams[0] = inputValue +'&'+ urlParams[1];
+                            urlParams[0] = inputValue +'&'
+                            for (var i = 1; i < urlParams.length; i++) {
+                                if(i == urlParams.length - 1){
+                                    urlParams[0] += urlParams[i]
+                                } else {
+                                    urlParams[0] += urlParams[i] + "&"
+                                }
+                            }
                         } else {
                             urlParams[0] = inputValue;
                         }
@@ -309,6 +316,11 @@
                     // if there is nothing after & in URL, remove &
                     if(newUrl[newUrl.length - 1] == "&"){
                         newUrl = newUrl.substring(0, newUrl.length - 1);
+                    }
+
+                    // if after ? there is & right after it, remove it
+                    if(newUrl.indexOf("?&") != -1){
+                        newUrl = newUrl.replace("?&", "?");
                     }
 
                     return newUrl;
