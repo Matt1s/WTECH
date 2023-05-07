@@ -42,10 +42,10 @@
                         <!-- SORT -->
                         <div class="input-group mb-3">
                             <div class="input-group-prepend">
-                            <button class="btn btn-outline-secondary" type="button">Zoradiť podľa</button>
+                            <p class="m-0" style="padding-right: 1rem;">Zoradiť podľa</p>
                             </div>
                             <select class="custom-select" name="order" onchange="addFilter('order', this.value)">
-                                <option selected value="popularity">popularita</option>
+                                <option selected value="default">pôvodné</option>
                                 <option value="cheapest">najlacnejšie</option>
                                 <option value="most-expensive">najdrahšie</option>
                             </select>
@@ -165,6 +165,12 @@
                     }
                 }
 
+                if(url.split("order=")[1] != undefined){
+                    var order = url.split("order=")[1].split("&")[0];
+                    var select = document.querySelector("select[name=order]");
+                    select.value = order;
+                }
+
                 // Initialize Sliders
                 var sliderSections = document.getElementsByClassName("range-slider");
                 for( var x = 0; x < sliderSections.length; x++ ){
@@ -217,7 +223,14 @@
                         var urlSplit = url.split("order=");
                         var urlParams = urlSplit[1].split("&");
                         if(urlParams[1] != undefined){
-                            urlParams[0] = inputValue +'&'+ urlParams[1];
+                            urlParams[0] = inputValue +'&'
+                            for (var i = 1; i < urlParams.length; i++) {
+                                if(i == urlParams.length - 1){
+                                    urlParams[0] += urlParams[i]
+                                } else {
+                                    urlParams[0] += urlParams[i] + "&"
+                                }
+                            }
                         } else {
                             urlParams[0] = inputValue;
                         }
@@ -304,6 +317,16 @@
                     // if there is nothing after ? in URL, remove ?
                     if(newUrl[newUrl.length - 1] == "?"){
                         newUrl = newUrl.substring(0, newUrl.length - 1);
+                    }
+
+                    // if there is nothing after & in URL, remove &
+                    if(newUrl[newUrl.length - 1] == "&"){
+                        newUrl = newUrl.substring(0, newUrl.length - 1);
+                    }
+
+                    // if after ? there is & right after it, remove it
+                    if(newUrl.indexOf("?&") != -1){
+                        newUrl = newUrl.replace("?&", "?");
                     }
 
                     return newUrl;

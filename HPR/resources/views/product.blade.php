@@ -68,10 +68,10 @@
                                             <li>{{ $products[$i]['size'] }}</li>
                                         @endif
                                     @endfor
-                                    
-                                
-
                                 </ul>
+                                @for ($i = 0; $i < count($products); $i++)
+                                       <p class="product-id"  style="display:none">{{ $products[$i]['id'] }}</p>
+                                @endfor
                             </div>
                         </div>
 

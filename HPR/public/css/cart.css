@@ -3,13 +3,16 @@
   display: flex;
   flex-direction: row;
 }
+
 .cart-summary-holder {
   margin-left: 1rem;
 }
+
 @media (max-width: 992px) {
   .cart-holder {
     flex-direction: column;
   }
+
   .cart-summary-holder {
     margin-left: 0;
   }
@@ -18,18 +21,28 @@
 .cart-summary-holder-with-shipping .cart-summary-price {
   height: 30px;
 }
+
 .cart-summary-holder-with-shipping .cart-summary {
   border-radius: 10px;
   padding-bottom: 1rem;
 }
-.cart-summary-holder .cart-summary {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
+
 .cart-summary-holder-with-shipping hr {
   position: relative;
   top: 5px;
 }
+
+.cart-summary-holder-with-shipping hr:last-child {
+  display: none
+}
+
+.cart-summary-price label {
+  padding: 0 0.5rem;
+  font-size: 0.8rem;
+  text-align: left;
+  width: 100%;
+}
+
 .grid-6 {
   display: grid;
   grid-template-columns: 10fr 35fr 10fr 15fr 22fr 8fr;
@@ -37,6 +50,7 @@
   justify-content: center;
   align-items: center;
 }
+
 .cart-product {
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
   border-radius: 10px;
@@ -107,8 +121,9 @@
   width: 100%;
   position: relative;
   bottom: 1rem;
-  border-radius: 0px 0px 10px 10px;
+  border-radius: 10px 10px;
   font-size: 1.5rem;
+  margin-top: 2rem;
 }
 
 .cart-summary hr {
@@ -133,56 +148,86 @@ hr:last-child {
   .grid-6 {
     grid-template-columns: repeat(3, 1fr);
   }
+
   .cart-product {
     height: fit-content;
   }
 }
+
 .input-group {
   gap: 1rem;
 }
+
+.quantity-picker .input-group {
+  gap: 0;
+}
+
+.quantity-picker .input-group input {
+  margin: 0;
+  border-radius: 0 !important;
+}
+
+#quantity-minus,
+#quantity-plus {
+  background-color: #888;
+  color: white;
+  font-size: 40px;
+  line-height: 10px;
+}
+
 .cart-holder input {
   margin: 0.5rem 0;
   border: 1px solid black;
   border-radius: 10px !important;
 }
+
 .tablist-profile {
   margin-right: 1rem;
   padding: 1rem;
   border-radius: 10px;
   border: 1px solid black;
 }
+
 .hr-mobile {
   display: none;
 }
+
 @media (max-width: 992px) {
   .tablist-profile {
     padding-right: 0;
     order: 1;
   }
+
   .hr-mobile {
     display: block;
   }
 }
+
 @media (max-width: 500px) {
   .grid-6 {
     grid-template-columns: repeat(2, 1fr);
     column-gap: 0.5rem;
   }
-  .grid-6 > * {
+
+  .grid-6>* {
     padding: 0.25rem;
   }
-  .grid-6 > img {
+
+  .grid-6>img {
     padding: 0;
   }
+
   .grid-6 .quantity-picker .btn {
     padding: 0.25rem;
     width: 30px;
   }
+
   .cart-delete-icon {
     margin: auto;
     position: relative;
     top: 10px;
   }
+
   .cart-summary-button {
     font-size: 1rem;
   }
