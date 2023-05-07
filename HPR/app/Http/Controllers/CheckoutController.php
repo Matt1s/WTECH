@@ -19,14 +19,14 @@ class CheckoutController extends Controller
     public function index()
     {    
 
-        $queryString = request()->query();
-
-        // print_r ($queryString['data']);
-
-        $data =json_decode($queryString['data']);
-
+        
         if(!auth()->check())
         {   
+            $queryString = request()->query();
+    
+            // print_r ($queryString['data']);
+    
+            $data =json_decode($queryString['data']);
             $shippings = Shipping::all();
             $payments = Payment::all();
             return view('checkout',[
@@ -48,6 +48,13 @@ class CheckoutController extends Controller
 
        
         $my_orders = Order::where('user_id', $user_id)->where('state', 0)->get();
+
+        if(count($my_orders) == 0){
+            return redirect('/');
+            
+        }
+
+
         $my_orders = $my_orders[0];
 
         $ordered_products = OrderProduct::where('order_id', $my_orders->id)->get();
@@ -94,8 +101,21 @@ class CheckoutController extends Controller
     }
 
     public function save(Request $request){
-        $my_orders = Order::where('user_id', auth()->user()->id)->where('state', 0)->get();
-        $my_orders = $my_orders[0];
+
+
+        if(auth()->check())
+        {
+
+            $my_orders = Order::where('user_id', auth()->user()->id)->where('state', 0)->get();
+            $my_orders = $my_orders[0];
+        }
+
+        else{
+        $my_orders = new Order();
+        $my_orders->user_id = null;
+        $my_orders->state = 0;
+        
+        }
 
         $my_orders->name = $request->input('fname');
         $my_orders->lastname = $request->input('lname');
@@ -115,6 +135,26 @@ class CheckoutController extends Controller
 
         $my_orders->address_id = $address->id;
 
+        
+        $my_orders->state = 1;
+        $my_orders->save();
+
+        if(!auth()->check())
+        {
+            $cart = $request->cart;
+            // print_r($cart);
+            for ($i=0; $i < count($cart); $i++) { 
+                $product = $cart[$i][1];
+                $order_product = new OrderProduct();
+                $order_product->order_id = $my_orders->id;
+                $order_product->product_id = $product['id'];
+                $order_product->quantity = $cart[$i][3];
+                $order_product->save();
+                     
+            }
+           
+        }
+
         $order_products = OrderProduct::where('order_id', $my_orders->id)->get();
 
         foreach ($order_products as $order_product) {
@@ -123,8 +163,6 @@ class CheckoutController extends Controller
             $product->save();
         }
 
-        $my_orders->state = 1;
-        $my_orders->save();
         return redirect('/thankyou');
     }
 

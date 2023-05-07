@@ -4,7 +4,7 @@
     <link rel="stylesheet" href="{{ asset('css/cart.css') }}">
     <x-header/>
 
-    <form method="POST" action="{{route('finish_checkout')}}" class="m-4 cart-holder">
+    <div class="m-4 cart-holder">
         @csrf
       <!-- KONTAKTNE UDAJE -->
       <div class="d-flex flex-column cart-kosik col-xs-12 col-lg-9">
@@ -89,7 +89,8 @@
             </div>
             <button
             class="d-flex text-uppercase btn btn-dark justify-content-between align-items-center cart-summary-button"
-            type="submit"
+      
+            id="submit-checkout"
             >
             objednať
             <img
@@ -100,7 +101,57 @@
             </button>
         </div>
       </div>   
-</form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+
+document.getElementById("submit-checkout").addEventListener("click",submitCheckout);
+
+function submitCheckout(){
+    var fname = document.getElementById("fname").value;
+    var lname = document.getElementById("lname").value;
+    var tel = document.getElementById("tel").value;
+    var email = document.getElementById("email").value;
+    var street = document.getElementById("street").value;
+    var number = document.getElementById("number").value;
+    var city = document.getElementById("city").value;
+    var psc = document.getElementById("psc").value;
+    var country = document.getElementById("country").value;
+    var shipping = document.querySelector('input[name="shipping"]:checked').value;
+    var payment = document.querySelector('input[name="payment"]:checked').value;
+
+    const cart = JSON.parse(localStorage.getItem('cart'));
+
+    axios.post('/checkout', {
+        fname: fname,
+        lname: lname,
+        tel: tel,
+        email: email,
+        street: street,
+        number: number,
+        city: city,
+        psc: psc,
+        country: country,
+        shipping: shipping,
+        payment: payment,
+        cart: cart
+    })
+    .then(function (response) {
+        console.log(response);
+        removeFromLocalCart();
+        window.location.href = "/thankyou";
+    })
+    .catch(function (error) {
+        console.log(error);
+    });
+}
+
+
+
+
+
+</script>
 
 @endsection
 
