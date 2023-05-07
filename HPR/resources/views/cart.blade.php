@@ -153,6 +153,7 @@
 
     if(logged){
       window.location.href = '{{ route('checkout') }}';
+      return;
     }
     
     const cart = JSON.parse(localStorage.getItem('cart'));
@@ -168,7 +169,7 @@
         window.location.href = '/checkout' + queryString;
     }).catch(function (error) {
         console.log(error);
-        aler("Something went wrong")
+        alert("Something went wrong")
     }); 
 
 

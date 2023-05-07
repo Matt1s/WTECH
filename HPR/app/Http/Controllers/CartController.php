@@ -90,14 +90,14 @@ class CartController extends Controller
     {
         // echo "getCart";
 
-        //get query string from url
-        $queryString = request()->query();
-
-        $data =json_decode($queryString['data']);
-
+        
         
         if(!auth()->check())
         {
+            //get query string from url
+            $queryString = request()->query();
+    
+            $data =json_decode($queryString['data']);
             return view('cart',
             [
                 'ordered_products_info' => $data->ordered_products_info,
